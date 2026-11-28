@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>db | ACADEMIA dreambody — Сильное тело. Спокойная голова.</title>
+    <style>
+    @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;1,500&display=swap');
+
+    :root {
+      color-scheme: light dark;
+      --bg:#f5f4f1;
+      --surface:#ffffff;
+      --surface-2:#eceae5;
+      --ink:#161513;
+      --muted:#625f5a;
+      --line:rgba(22,21,19,.14);
+      --peach:#efaa7d;
+      --peach-soft:#f5c7a8;
+      --coral:#d86f53;
+      --dark:#171715;
+      --dark-2:#23221f;
+      --on-dark:#fbfaf7;
+      --on-dark-muted:#c7c2b9;
+      --shadow:0 28px 80px rgba(40,34,27,.12);
+      --radius-lg:34px;
+      --radius-md:22px;
+      --radius-sm:14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:#11110f;
+        --surface:#1b1b18;
+        --surface-2:#24231f;
+        --ink:#f7f4ef;
+        --muted:#bbb6ad;
+        --line:rgba(255,255,255,.13);
+        --dark:#090908;
+        --dark-2:#171714;
+        --shadow:0 28px 80px rgba(0,0,0,.32);
+      }
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+    button,a{font:inherit}
+    a{color:inherit;text-decoration:none}
+    button{color:inherit}
+    img{display:block;max-width:100%}
+    .wrap{width:min(1200px,calc(100% - 40px));margin-inline:auto}
+    .topline{display:flex;align-items:center;justify-content:flex-end;gap:30px;padding:22px 0;position:relative;z-index:10}
+    .topline nav{display:flex;align-items:center;gap:30px}
+    .topline a{font-size:14px;font-weight:600;color:var(--muted)}
+    .topline a:hover{color:var(--ink)}
+    .nav-cta{border:1px solid var(--line);padding:10px 16px;border-radius:999px;color:var(--ink)!important;background:var(--surface)}
+    .menu-button{display:none;border:1px solid rgba(255,255,255,.28);background:rgba(12,12,11,.7);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;min-height:36px}
+
+    .hero{min-height:760px;border-radius:0 0 52px 52px;background:var(--dark);color:var(--on-dark);position:relative;overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,8,.98) 0%,rgba(9,9,8,.84) 43%,rgba(9,9,8,.15) 75%,rgba(9,9,8,.05));z-index:1}
+    .hero-image{position:absolute;inset:0 0 0 38%;width:62%;height:100%;object-fit:cover;object-position:center 18%}
+    .hero-inner{position:relative;z-index:2;min-height:680px;display:flex;align-items:center;padding:72px 0 96px}
+    .hero-copy{width:min(640px,60%)}
+    .eyebrow{display:flex;align-items:center;gap:12px;color:var(--peach-soft);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .eyebrow::before{content:"";width:44px;height:1px;background:currentColor}
+    h1{font-size:clamp(50px,7vw,92px);font-weight:600;letter-spacing:-.055em;line-height:.94;margin:27px 0 28px;max-width:760px}
+    h1 em{font-family:"Playfair Display",serif;font-weight:500;color:var(--peach-soft)}
+    .hero-lead{font-size:clamp(17px,2vw,21px);color:var(--on-dark-muted);max-width:545px;margin:0 0 38px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:999px;font-weight:700;border:1px solid transparent;transition:background .2s,border-color .2s,transform .2s;min-height:48px}
+    .button:hover{transform:translateY(-2px)}
+    .button-primary{background:var(--peach);color:#1d1612}
+    .button-primary:hover{background:var(--peach-soft)}
+    .button-ghost{border-color:rgba(255,255,255,.26);color:var(--on-dark);background:rgba(255,255,255,.04)}
+    .button svg{width:18px;height:18px}
+    .hero-stats{position:absolute;z-index:2;bottom:24px;left:50%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(3,1fr);width:min(1160px,calc(100% - 40px));border-top:1px solid rgba(255,255,255,.17);padding-top:20px}
+    .stat{display:flex;gap:12px;align-items:baseline;color:var(--on-dark-muted);font-size:13px}
+    .stat strong{font-size:24px;color:var(--on-dark);letter-spacing:-.04em}
+
+    /* ---------- горящая плашка скидки ---------- */
+    .sale{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;max-width:560px;background:linear-gradient(100deg,#ff5a1f 0%,#e8320f 52%,#c21807 100%);color:#fff;border-radius:20px;padding:16px 20px;box-shadow:0 14px 44px rgba(232,50,15,.5),0 0 0 1px rgba(255,170,90,.55) inset;animation:salePulse 1.6s ease-in-out infinite}
+    .sale-flame{flex:none;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center}
+    .sale-flame svg{width:26px;height:26px;color:#ffd23e}
+    .sale-text{flex:1 1 180px;min-width:170px}
+    .sale-big{font-size:27px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
+    .sale-small{font-size:13px;font-weight:600;color:#ffe3d1;margin-top:3px}
+    .sale-btn{flex:none;display:inline-flex;align-items:center;gap:8px;background:#fff;color:#c21807;font-weight:800;font-size:14px;padding:12px 18px;border-radius:999px;min-height:44px;transition:transform .2s}
+    .sale-btn:hover{transform:translateY(-2px)}
+    @keyframes salePulse{0%,100%{box-shadow:0 14px 44px rgba(232,50,15,.45),0 0 0 1px rgba(255,170,90,.55) inset}50%{box-shadow:0 14px 58px rgba(255,90,31,.75),0 0 0 1px rgba(255,200,120,.9) inset}}
+    .sale-plans{max-width:none;margin:0 0 26px}
+
+    section{padding:108px 0}
+    .section-head{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;margin-bottom:48px}
+    .section-head h2{font-size:clamp(36px,5vw,62px);letter-spacing:-.05em;line-height:1.02;margin:0;font-weight:600}
+    .section-head p{font-size:18px;color:var(--muted);margin:0;max-width:530px;justify-self:end}
+    .serif{font-family:"Playfair Display",serif;font-weight:500;font-style:italic}
+
+    .pillars{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
+    .pillar{position:relative;overflow:hidden;min-height:400px;border-radius:var(--radius-lg);background:var(--surface);box-shadow:var(--shadow)}
+    .pillar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .pillar::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(8,8,7,.86) 100%)}
+    .pillar-copy{position:absolute;z-index:2;inset:auto 30px 28px;color:white}
+    .pillar-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f4c09e}
+    .pillar h3{margin:9px 0 8px;font-size:30px;letter-spacing:-.035em}
+    .pillar p{margin:0;color:#d4d0c9;max-width:480px}
+    .pillar-stack{display:grid;gap:18px}
+    .pillar-small{min-height:191px}
+    .pillar-small .pillar-copy{inset:auto 24px 21px}
+    .pillar-small h3{font-size:23px}
+
+    .app-section{background:var(--dark);color:var(--on-dark);overflow:hidden}
+    .app-layout{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;align-items:center}
+    .app-copy h2{font-size:clamp(42px,5vw,66px);line-height:1.02;letter-spacing:-.05em;margin:20px 0 20px}
+    .app-copy>p{color:var(--on-dark-muted);font-size:18px;max-width:510px}
+    .feature-list{margin-top:38px;display:grid;gap:0}
+    .feature{display:grid;grid-template-columns:40px 1fr;gap:15px;padding:18px 0;border-top:1px solid rgba(255,255,255,.13)}
+    .feature:last-child{border-bottom:1px solid rgba(255,255,255,.13)}
+    .feature-num{color:var(--peach);font-weight:700}
+    .feature h3{font-size:17px;margin:0 0 4px}
+    .feature p{font-size:14px;color:var(--on-dark-muted);margin:0}
+    .materials{background:var(--dark-2);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius-lg);padding:34px;align-self:center}
+    .materials-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-bottom:8px}
+    .materials-head strong{font-size:19px;letter-spacing:-.02em}
+    .materials-head span{font-size:12px;font-weight:700;color:var(--peach);white-space:nowrap}
+    .material-row{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:17px 0;border-top:1px solid rgba(255,255,255,.1)}
+    .material-row strong{display:block;font-size:16px;margin-bottom:3px}
+    .material-row p{margin:0;font-size:13px;color:var(--on-dark-muted)}
+    .material-tag{flex:none;font-size:12px;font-weight:700;color:var(--peach-soft);white-space:nowrap}
+    .guide{margin-top:70px;background:var(--peach);color:#211711;border-radius:var(--radius-lg);padding:48px;display:flex;align-items:center;gap:40px;flex-wrap:wrap}
+    .guide-copy{flex:1 1 420px}
+    .guide-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a4a21}
+    .guide h3{font-size:clamp(27px,3.4vw,40px);letter-spacing:-.035em;line-height:1.08;margin:12px 0 14px}
+    .guide p{margin:0;font-size:16px;max-width:640px;color:#3d2b1c}
+    .guide-btn{flex:none;background:#171715;color:#fbfaf7}
+    .guide-btn:hover{background:#2a2925}
+    .card-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .discount-badge{background:#e8320f;color:#fff;font-weight:800;font-size:13px;line-height:1;padding:6px 11px;border-radius:999px;white-space:nowrap}
+    .program-desc{font-size:14.5px!important;line-height:1.55}
+    .plan-actions{margin-top:auto;display:grid;gap:10px}
+    .plan-actions .button{width:100%}
+    .footer-bottom a{text-decoration:underline;text-underline-offset:3px}
+    .footer-bottom a:hover{color:var(--on-dark)}
+
+    .programs{padding-bottom:70px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+    .tab{border:1px solid var(--line);background:transparent;color:var(--muted);padding:11px 17px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;min-height:40px}
+    .tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+    .program-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .program-card{background:var(--surface);border-radius:var(--radius-md);padding:30px;min-height:310px;display:flex;flex-direction:column;border:1px solid var(--line)}
+    .program-card[hidden]{display:none}
+    .program-media{margin:-30px -30px 24px;height:170px;overflow:hidden;border-radius:var(--radius-md) var(--radius-md) 0 0}
+    .program-media img{width:100%;height:100%;object-fit:cover}
+    .program-top{display:flex;justify-content:space-between;gap:20px;align-items:center}
+    .program-icon{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--coral)}
+    .program-icon svg{width:24px;height:24px}
+    .program-time{font-size:12px;color:var(--muted)}
+    .program-card h3{font-size:25px;line-height:1.08;margin:26px 0 12px;letter-spacing:-.035em}
+    .program-card p{color:var(--muted);margin:0;font-size:15px}
+    .program-meta{margin-top:auto;padding-top:26px;font-size:12px;font-weight:700;color:var(--coral)}
+
+    .group-title{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--coral);margin:40px 0 16px;display:flex;align-items:center;gap:16px}
+    .group-title::after{content:"";flex:1;height:1px;background:var(--line)}
+    .group-title:first-of-type{margin-top:4px}
+    .catalog-card{min-height:0}
+    .catalog-card .program-meta{margin-top:0;padding-top:0}
+    .catalog-card h3{margin:14px 0 4px;font-size:22px}
+    .price-row{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:24px}
+    .price-now{font-size:30px;font-weight:800;letter-spacing:-.04em;line-height:1}
+    .price-old{font-size:16px;color:var(--muted);text-decoration:line-through}
+    .catalog-card .program-buy{align-self:flex-start}
+
+    .plans-toggle{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;text-align:left;background:var(--dark);color:var(--on-dark);border:0;border-radius:var(--radius-md);padding:28px 30px;cursor:pointer;transition:transform .2s,background .2s}
+    .plans-toggle:hover{transform:translateY(-2px)}
+    .plans-toggle-text strong{display:block;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;line-height:1.1}
+    .plans-toggle-text span{display:block;margin-top:6px;font-size:14px;color:var(--on-dark-muted)}
+    .plans-toggle-arrow{flex:none;width:48px;height:48px;border-radius:50%;background:var(--peach);color:#1d1612;display:grid;place-items:center;font-size:24px;line-height:1;transition:transform .35s ease}
+    .plans.open .plans-toggle-arrow{transform:rotate(180deg)}
+    .plans-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s ease,visibility 0s linear .5s}
+    .plans.open .plans-body{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s ease,visibility 0s}
+    .plans-body-inner{overflow:hidden;min-height:0}
+    .plans-body-pad{padding-top:44px}
+    @media(prefers-reduced-motion:reduce){.plans-body,.plans-toggle,.plans-toggle-arrow{transition:none}}
+
+    .quote-section{padding-top:70px}
+    .quote-card{background:var(--peach);color:#211711;border-radius:var(--radius-lg);padding:70px;display:grid;grid-template-columns:1.25fr .75fr;gap:60px;align-items:end}
+    .quote-card blockquote{font-family:"Playfair Display",serif;font-size:clamp(35px,5vw,60px);line-height:1.08;letter-spacing:-.035em;margin:0}
+    .quote-card p{margin:0;font-weight:600;max-width:320px}
+
+    .plans{background:var(--surface-2)}
+    .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .plan{background:var(--surface);padding:27px 23px 24px;border-radius:var(--radius-md);display:flex;flex-direction:column;min-height:390px;border:1px solid var(--line)}
+    .plan.featured{background:var(--dark);color:var(--on-dark);transform:translateY(-12px);box-shadow:var(--shadow)}
+    .plan-name{font-size:13px;font-weight:700;color:var(--coral)}
+    .plan.featured .plan-name{color:var(--peach)}
+    .price{font-size:42px;letter-spacing:-.06em;margin:26px 0 2px;font-weight:700}
+    .price small{font-size:14px;letter-spacing:0;color:var(--muted);font-weight:500}
+    .plan.featured .price small{color:var(--on-dark-muted)}
+    .package{font-size:12px;color:var(--muted);padding-bottom:21px;border-bottom:1px solid var(--line)}
+    .plan.featured .package{color:var(--on-dark-muted);border-color:rgba(255,255,255,.14)}
+    .plan ul{list-style:none;padding:0;margin:22px 0;display:grid;gap:12px;font-size:13px}
+    .plan li{display:flex;gap:9px}
+    .plan li::before{content:"✓";color:var(--coral);font-weight:700}
+    .plan.featured li::before{color:var(--peach)}
+    .plan .button{margin-top:auto;padding:12px 16px;border:1px solid var(--line);font-size:13px}
+    .plan.featured .button{background:var(--peach);color:#1d1612;border-color:transparent}
+    .plan-note{margin:22px 0 0;color:var(--muted);font-size:12px;text-align:center}
+
+    .program-buy{margin-top:18px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:999px;border:1px solid transparent;background:var(--dark);color:var(--on-dark);font-weight:700;font-size:14px;cursor:pointer;min-height:46px;transition:background .2s,transform .2s}
+    .program-buy:hover{transform:translateY(-2px);background:var(--coral)}
+    button.button{cursor:pointer}
+    .gc-modal{position:fixed;inset:0;z-index:100;background:rgba(10,10,9,.62);display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow-y:auto}
+    .gc-modal[hidden]{display:none}
+    .gc-panel{background:var(--surface);color:var(--ink);border-radius:24px;width:min(560px,100%);margin:auto;padding:26px 24px 30px;box-shadow:var(--shadow);position:relative}
+    .gc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+    .gc-title{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin:4px 0 0}
+    .gc-close{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface-2);font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+    .gc-loading{padding:34px 10px;text-align:center;color:var(--muted);font-weight:600;animation:gcPulse 1.2s ease-in-out infinite}
+    .gc-loading.gc-error{animation:none;color:var(--coral)}
+    .gc-holder{min-height:60px}
+    .gc-holder iframe{width:100%;border:0;display:block;background:transparent}
+    .gc-alt{margin-top:16px;text-align:center;font-size:13px;color:var(--muted)}
+    .gc-alt a{color:var(--coral);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    @keyframes gcPulse{0%,100%{opacity:.45}50%{opacity:1}}
+
+    .faq-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px}
+    .faq-layout h2{font-size:clamp(38px,5vw,60px);line-height:1.03;letter-spacing:-.05em;margin:0}
+    .faq-list{border-top:1px solid var(--line)}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-q{width:100%;border:0;background:transparent;text-align:left;display:flex;justify-content:space-between;align-items:center;padding:22px 0;cursor:pointer;font-weight:700;min-height:36px}
+    .faq-q span:last-child{font-size:26px;font-weight:400;color:var(--coral);transition:transform .2s}
+    .faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+    .faq-a{max-height:0;overflow:hidden;color:var(--muted);transition:max-height .28s ease}
+    .faq-a p{margin:0;padding:0 45px 22px 0}
+    .faq-item.open .faq-a{max-height:180px}
+
+    footer{background:var(--dark);color:var(--on-dark);padding:80px 0 32px}
+    .footer-main{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;padding-bottom:60px}
+    .footer-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .footer-main h2{font-size:clamp(40px,6vw,76px);line-height:.98;letter-spacing:-.055em;margin:0;max-width:800px}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.14);padding-top:24px;display:flex;justify-content:space-between;gap:20px;color:var(--on-dark-muted);font-size:12px;flex-wrap:wrap}
+
+    .facts{padding:56px 0;background:var(--surface);border-block:1px solid var(--line)}
+    .facts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+    .fact{border-top:3px solid var(--peach);padding-top:16px}
+    .fact strong{display:block;font-size:clamp(25px,3vw,35px);letter-spacing:-.04em;line-height:1.05;margin-bottom:8px}
+    .fact span{color:var(--muted);font-size:14.5px;display:block;max-width:330px}
+    .case-featured{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:30px;margin-bottom:18px;box-shadow:var(--shadow)}
+    .case-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+    .case-name{font-size:clamp(30px,4vw,44px);letter-spacing:-.04em;line-height:1;margin:0;font-weight:700}
+    .case-badge{flex:none;background:var(--peach);color:#211711;font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:999px;letter-spacing:.02em}
+    .case-text{color:var(--muted);font-size:16.5px;line-height:1.6;margin:0;max-width:880px}
+    .case-text strong{color:var(--ink)}
+    .case-metrics{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 26px}
+    .case-metric{background:var(--surface-2);border-radius:var(--radius-sm);padding:12px 16px;min-width:118px}
+    .case-metric strong{display:block;font-size:21px;letter-spacing:-.03em;line-height:1.05}
+    .case-metric span{font-size:12px;color:var(--muted);font-weight:600}
+    .case-photos{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .case-period-label{display:flex;align-items:center;gap:12px;font-weight:800;font-size:15px;margin-bottom:12px}
+    .case-period-label::after{content:"";flex:1;height:1px;background:var(--line)}
+    .case-period-label span{font-weight:600;color:var(--muted);font-size:13px}
+    .case-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .case-pair .result-open img{width:100%;height:auto;border-radius:var(--radius-sm)}
+    @media(max-width:700px){.case-photos{grid-template-columns:1fr}.case-featured{padding:22px 16px}}
+    .results-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .result-card{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:14px}
+    .result-open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:var(--radius-sm)}
+    .result-open img{width:100%;border-radius:var(--radius-sm)}
+    .result-card figcaption{padding:14px 6px 4px;font-weight:700;font-size:15px}
+    .result-card figcaption span{display:block;font-weight:500;color:var(--muted);font-size:13px;margin-top:2px}
+    .lightbox-panel img{width:100%;border-radius:var(--radius-sm)}
+    .gc-panel-wide{width:min(780px,100%)}
+    .about-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:start}
+    .about-photo{border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow)}
+    .about-photo img{width:100%;height:100%;object-fit:cover}
+    .about-copy h2{font-size:clamp(36px,4.6vw,56px);letter-spacing:-.05em;line-height:1.02;margin:16px 0 18px}
+    .about-copy p{color:var(--muted);font-size:16.5px;margin:0 0 16px}
+    .about-sub{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:28px 0 12px}
+    .about-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+    .about-list li{display:flex;gap:9px;color:var(--muted);font-size:15.5px}
+    .about-list li::before{content:"✓";color:var(--coral);font-weight:700}
+    .about-mission{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);padding:24px 26px}
+    .about-mission strong{display:block;margin-bottom:6px;font-size:16.5px}
+    .about-mission p{margin:0}
+    .eyebrow-dark{color:var(--coral)}
+    .gc-currency{margin:0 0 16px;background:#fdf0e4;border:1px solid #f0cf9f;color:#7a4416;border-radius:14px;padding:13px 16px;font-size:14.5px;font-weight:600}
+    @media (prefers-color-scheme: dark){.gc-currency{background:#3a2a18;border-color:#6b4c22;color:#f5c7a8}}
+    .privacy-link{background:none;border:0;padding:0;cursor:pointer;color:var(--on-dark-muted);font-size:12px;text-decoration:underline;text-underline-offset:3px}
+    .privacy-link:hover{color:var(--on-dark)}
+    .pp-body{font-size:14.5px;color:var(--muted)}
+    .pp-body h3{color:var(--ink);font-size:16.5px;margin:22px 0 8px}
+    .pp-body h3:first-child{margin-top:4px}
+    .pp-body p{margin:0 0 10px}
+    .pp-body ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px}
+    @media(max-width:900px){.about-layout{grid-template-columns:1fr}.facts-grid{grid-template-columns:1fr;gap:24px}}
+    @media(max-width:620px){.results-grid{grid-template-columns:1fr}}
+
+    @media(max-width:900px){
+      .topline{justify-content:space-between}
+      .menu-button{display:block}
+      .topline nav{position:absolute;left:0;right:0;top:66px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:none;box-shadow:var(--shadow)}
+      .topline nav.open{display:grid;gap:4px}
+      .topline nav a{padding:11px 12px;min-height:36px;display:flex;align-items:center}
+      .hero{min-height:810px}
+      .hero::before{background:linear-gradient(180deg,rgba(9,9,8,.35),rgba(9,9,8,.96) 61%)}
+      .hero-image{inset:0;width:100%;height:63%;object-position:center 12%}
+      .hero-inner{align-items:flex-end;min-height:730px;padding-bottom:130px}
+      .hero-copy{width:100%}
+      .hero-lead{max-width:620px}
+      .hero-stats{grid-template-columns:repeat(3,auto);gap:15px}
+      .stat{display:block}
+      .stat strong{display:block}
+      .section-head,.app-layout,.faq-layout{grid-template-columns:1fr}
+      .section-head p{justify-self:start}
+      .pillars{grid-template-columns:1fr}
+      .pillar-stack{grid-template-columns:1fr 1fr}
+      .program-grid{grid-template-columns:repeat(2,1fr)}
+      .plan-grid{grid-template-columns:repeat(2,1fr);gap:14px}
+      .plan.featured{transform:none}
+      .quote-card{grid-template-columns:1fr;padding:50px}
+    }
+    @media(max-width:620px){
+      .wrap{width:min(100% - 24px,1200px)}
+      section{padding:78px 0}
+      .hero{border-radius:0 0 30px 30px;min-height:760px}
+      .hero-inner{min-height:690px;padding-bottom:138px}
+      h1{font-size:49px}
+      .hero-lead{font-size:16px}
+      .actions .button{width:100%}
+      .sale{padding:14px 16px;gap:12px}
+      .sale-big{font-size:23px}
+      .sale-btn{width:100%;justify-content:center}
+      .hero-stats{bottom:19px;padding-top:13px}
+      .stat{font-size:10px}
+      .stat strong{font-size:19px}
+      .section-head{gap:18px;margin-bottom:30px}
+      .section-head p{font-size:16px}
+      .pillar{min-height:370px;border-radius:23px}
+      .pillar-stack{grid-template-columns:1fr}
+      .pillar-small{min-height:245px}
+      .pillar-copy{inset:auto 22px 22px}
+      .app-layout{gap:45px}
+      .materials{padding:26px 22px}
+      .guide{padding:34px 24px;gap:26px}
+      .guide-btn{width:100%}
+      .program-grid{grid-template-columns:1fr}
+      .program-card{min-height:280px}
+      .quote-card{padding:36px 24px;border-radius:23px;gap:32px}
+      .plan-grid{grid-template-columns:1fr}
+      .plan{min-height:350px}
+      .faq-layout{gap:35px}
+      .footer-main{grid-template-columns:1fr;align-items:start}
+      .footer-actions{flex-direction:column;width:100%}
+      .footer-main .button{width:100%}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.faq-a,.faq-q span:last-child,.sale-btn,.program-buy{transition:none}.sale,.gc-loading{animation:none}}
+    </style>
+    <!-- Meta Pixel -->
+    <script>
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+      document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init','299419358219448');
+      fbq('track','PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=299419358219448&ev=PageView&noscript=1" alt="" /></noscript>
+    <!-- Яндекс.Метрика: номер счётчика пока не создан. Когда номер появится, вписать его вместо 0 в строке YM_COUNTER_ID ниже, и счётчик заработает без других правок. -->
+    <script>
+      (function(){
+        var YM_COUNTER_ID=0;
+        if(!YM_COUNTER_ID){return;}
+        (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+        (window,document,'script','https://mc.yandex.ru/metrika/tag.js','ym');
+        ym(YM_COUNTER_ID,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});
+      })();
+    </script>
+  </head>
+  <body>
+  <header class="hero" id="top">
+    <img class="hero-image" src="assets/real-gym.jpg" alt="Диана Волкова в чёрной спортивной форме в зале" />
+    <div class="wrap">
+      <div class="topline">
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav">Меню</button>
+        <nav id="nav" aria-label="Основная навигация">
+          <a href="#method">Подход</a>
+          <a href="#app">Приложение</a>
+          <a href="#programs">Программы</a>
+          <a href="#results">Результаты</a>
+          <a href="#about">О Диане</a>
+          <a href="#plans" class="nav-cta">Выбрать формат</a>
+        </nav>
+      </div>
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Здоровый подход к твоему телу</div>
+          <h1>Сильное тело.<br><em>Спокойная голова.</em></h1>
+          <p class="hero-lead">Тренировки, питание и восстановление в одной понятной системе. Без крайностей, наказаний и жизни по калькулятору.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#programs">Найти свой формат
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="button button-ghost" href="#app">Посмотреть приложение</a>
+          </div>
+          <div class="sale" role="note" aria-label="Скидка 50 процентов">
+            <div class="sale-flame" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 1.6c.2-.3.7-.2.8.1 1 2.9 3.9 4.6 5.4 7.1 1 1.7 1.6 3.5 1.6 5.4A8.5 8.5 0 0 1 12 22.7a8.5 8.5 0 0 1-8.5-8.5c0-1.5.4-3 1.1-4.3.5-1 1.2-1.9 1.9-2.8.2-.2.5-.1.6.1.3.9.8 1.7 1.5 2.3-.3-2.9 1.2-6.1 4.1-7.9Z"/></svg></div>
+            <div class="sale-text">
+              <div class="sale-big">Сейчас −50%</div>
+              <div class="sale-small">на вебинары и курсы до 6 декабря, цены ниже уже со скидкой</div>
+            </div>
+            <a class="sale-btn" href="#programs">Перейти к скидкам ↓</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>01</strong><span>система, а не марафон</span></div>
+      <div class="stat"><strong>03</strong><span>опоры: тело, питание, состояние</span></div>
+      <div class="stat"><strong>24/7</strong><span>доступ к материалам</span></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="method">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Не «новая ты».<br><span class="serif">Ты, которой хорошо.</span></h2>
+          <p>Система строится вокруг реальной жизни. Учимся тренироваться технически, собирать рацион без запретов и видеть прогресс шире цифры на весах.</p>
+        </div>
+        <div class="pillars">
+          <article class="pillar">
+            <img src="assets/real-studio.jpg" alt="Диана Волкова в белом боди, студийное фото у стены" />
+            <div class="pillar-copy">
+              <div class="pillar-label">Тренировки</div>
+              <h3>Понимай движение</h3>
+              <p>Техника, прогрессия и связь с мышцами. Каждое упражнение имеет цель.</p>
+            </div>
+          </article>
+          <div class="pillar-stack">
+            <article class="pillar pillar-small">
+              <img src="assets/art-pool-blue.jpg" style="object-position:center 72%" alt="Арт: Диана в синем купальнике у бассейна, рядом гантели, шейкер и ягоды" />
+              <div class="pillar-copy">
+                <div class="pillar-label">Питание</div>
+                <h3>Еда без тревоги</h3>
+              </div>
+            </article>
+            <article class="pillar pillar-small">
+              <img src="assets/art-palm-pink.jpg" style="object-position:center 18%" alt="Арт: Диана в розовом купальнике у пальмы на пляже на закате" loading="lazy" />
+              <div class="pillar-copy">
+                <div class="pillar-label">Восстановление</div>
+                <h3>Ресурс тоже тренируется</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-section" id="app">
+      <div class="wrap">
+        <div class="app-layout">
+          <div class="app-copy">
+            <div class="eyebrow">Приложение DreamBody</div>
+            <h2>Все материалы<br>в <span class="serif">одном месте</span></h2>
+            <p>После покупки программы или курса доступ открывается в приложении DreamBody, вашем личном кабинете. Там лежат все материалы: тренировки, видео техники и лекции. Открывайте с телефона в любое время и занимайтесь в своём ритме.</p>
+            <div class="feature-list">
+              <div class="feature"><div class="feature-num">01</div><div><h3>Программы и курсы</h3><p>Все купленные вебинары, курсы и планы тренировок собраны в одном кабинете.</p></div></div>
+              <div class="feature"><div class="feature-num">02</div><div><h3>Видео техники</h3><p>Упражнения с разбором: видно, как выполнять движение правильно и безопасно.</p></div></div>
+              <div class="feature"><div class="feature-num">03</div><div><h3>Лекции и знания</h3><p>Питание, восстановление и обучающие материалы, которые идут вместе с программами.</p></div></div>
+            </div>
+          </div>
+          <div class="materials" aria-label="Что находится в приложении">
+            <div class="materials-head"><strong>Личный кабинет</strong><span>доступ 24/7</span></div>
+            <div class="material-row"><div><strong>Вебинары</strong><p>Лекции в записи по питанию и тренировкам</p></div><span class="material-tag">видео</span></div>
+            <div class="material-row"><div><strong>Курсы тренировок</strong><p>Готовые планы для зала и дома</p></div><span class="material-tag">планы</span></div>
+            <div class="material-row"><div><strong>Видео техники упражнений</strong><p>Разбор каждого движения из ваших программ</p></div><span class="material-tag">видео</span></div>
+            <div class="material-row"><div><strong>Лекции по питанию</strong><p>Рацион, калорийность и БЖУ без фанатизма</p></div><span class="material-tag">лекции</span></div>
+            <div class="material-row"><div><strong>Обучающие материалы</strong><p>Бонусы и уроки, которые дополняют программы</p></div><span class="material-tag">знания</span></div>
+          </div>
+        </div>
+        <div class="guide">
+          <div class="guide-copy">
+            <div class="guide-label">Бесплатный гайд</div>
+            <h3>Соберите свой <span class="serif">ИИ-дневник</span></h3>
+            <p>Учёт питания не обязан быть занудным. По бесплатному гайду вы настроите личного ИИ-помощника и соберёте удобный дневник под себя: калории и БЖУ, витамины и минералы, активность и тренировки. Просто пишите помощнику, что съели и как потренировались, а он сам посчитает, сложит итоги дня и покажет картину целиком. Спокойно, наглядно и без жизни по калькулятору.</p>
+          </div>
+          <a class="button guide-btn" href="https://t.me/diana_dnevnik_bot" target="_blank" rel="noopener">Скачать гайд в Telegram
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="facts" aria-label="Факты о тренере">
+      <div class="wrap facts-grid">
+        <div class="fact"><strong>IFBB PRO с 2015 года</strong><span>Диана Волкова, профессиональная спортсменка в категории фитнес-бикини и основатель проекта</span></div>
+        <div class="fact"><strong>Более 12 лет опыта</strong><span>практической работы с тренировками, питанием и пищевым поведением</span></div>
+        <div class="fact"><strong>Образование</strong><span>профессиональная подготовка тренера в учебном центре World Class; нутрициология и коррекция пищевого поведения: МИП, школа BodyCoach, курс по РПП в IPCP</span></div>
+      </div>
+    </section>
+
+    <section class="programs" id="programs">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Готовые<br><span class="serif">программы</span></h2>
+          <p>Вебинары и курсы, которые можно проходить в своём ритме, без личного сопровождения. Выберите тему и оплатите онлайн.</p>
+        </div>
+        <div class="sale sale-plans" role="note" aria-label="Скидка 50 процентов на готовые программы">
+          <div class="sale-flame" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 1.6c.2-.3.7-.2.8.1 1 2.9 3.9 4.6 5.4 7.1 1 1.7 1.6 3.5 1.6 5.4A8.5 8.5 0 0 1 12 22.7a8.5 8.5 0 0 1-8.5-8.5c0-1.5.4-3 1.1-4.3.5-1 1.2-1.9 1.9-2.8.2-.2.5-.1.6.1.3.9.8 1.7 1.5 2.3-.3-2.9 1.2-6.1 4.1-7.9Z"/></svg></div>
+          <div class="sale-text">
+            <div class="sale-big">Сейчас −50%</div>
+            <div class="sale-small">акция до 6 декабря: цены на карточках уже указаны со скидкой, рядом полная цена</div>
+          </div>
+        </div>
+
+        <h3 class="group-title">Вебинары</h3>
+        <div class="program-grid">
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div><span class="discount-badge">−50%</span></div><h3>Увеличение ягодичных мышц</h3><p class="program-desc">Теория роста ягодиц и техника на практике: как построить тренировку, чтобы ягодицы росли. После вебинара остаётся авторский план тренировок. Доступ 3 месяца.</p><div class="price-row"><span class="price-now">2 500 ₽</span><span class="price-old">5 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="1289430" data-title="Вебинар «Увеличение ягодичных мышц»: 2 500 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div><span class="discount-badge">−50%</span></div><h3>Питание 2.0: Реверсивная диета</h3><p class="program-desc">Как выходить из дефицита без отката: реверс при похудении, поддержании, подготовке и выходе из сушки. Метаболическая адаптация, манипуляции с БЖУ, рефиды и читмилы, кардио и активность. Доступ 6 месяцев.</p><div class="price-row"><span class="price-now">3 000 ₽</span><span class="price-old">6 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="939295" data-title="Вебинар «Питание 2.0: Реверсивная диета»: 3 000 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div><span class="discount-badge">−50%</span></div><h3>Набор мышечной массы</h3><p class="program-desc">Как тренироваться на массу: повторения и объём, отказ и предотказ, рабочий вес и прогрессия. Плато, темп, амплитуда, отдых и связь «мозг и мышцы». Доступ 6 месяцев.</p><div class="price-row"><span class="price-now">3 000 ₽</span><span class="price-old">6 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940372" data-title="Вебинар «Набор мышечной массы»: 3 000 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div><span class="discount-badge">−50%</span></div><h3>Что делать с питанием и как подобрать рацион исходя из своих целей</h3><p class="program-desc">Базовый вебинар о питании: как подобрать рацион под свою цель, с чего начать и как выстроить еду на каждый день без путаницы в правилах.</p><div class="price-row"><span class="price-now">1 250 ₽</span><span class="price-old">2 500 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="1279775" data-title="Вебинар «Что делать с питанием и как подобрать рацион исходя из своих целей»: 1 250 ₽">Купить</button></article>
+        </div>
+
+        <h3 class="group-title">Курсы</h3>
+        <div class="program-grid">
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">КУРС</div><span class="discount-badge">−50%</span></div><h3>Набор мышечной массы</h3><p class="program-desc">Тренировочный план для зала на 5 дней с видео техники. Видеоуроки по питанию и 30 обучающих уроков в подарок: психология и РПП, реабилитация и осанка, коучинг самооценки, диетология и эндокринология. Доступ 3 месяца.</p><div class="price-row"><span class="price-now">2 950 ₽</span><span class="price-old">5 900 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940378" data-title="Курс «Набор мышечной массы»: 2 950 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">КУРС</div><span class="discount-badge">−50%</span></div><h3>Эффективное жиросжигание</h3><p class="program-desc">Тренировочный план для зала с видео техники, направленный на жиросжигание. Видеоуроки по питанию и 30 обучающих уроков в подарок: психология и РПП, реабилитация и осанка, коучинг самооценки, диетология и эндокринология. Доступ 3 месяца.</p><div class="price-row"><span class="price-now">2 950 ₽</span><span class="price-old">5 900 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940375" data-title="Курс «Эффективное жиросжигание»: 2 950 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">КУРС</div><span class="discount-badge">−50%</span></div><h3>Home Training</h3><p class="program-desc">Тренировки дома, без зала. Видеолекции по рациону и адаптации, тренировки, блок от врача-реабилитолога и раздел «Знания». Доступ 3 месяца.</p><div class="price-row"><span class="price-now">2 950 ₽</span><span class="price-old">5 900 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940382" data-title="Курс «Home Training»: 2 950 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВИДЕОКУРС</div><span class="discount-badge">−50%</span></div><h3>Питание</h3><p class="program-desc">Как выстроить своё питание: своя калорийность и БЖУ, продуктовая корзина, подсчёт калорий и питание без подсчёта. Читмилы и рефиды, питание в общепите, контроль аппетита и раздел «Знания». Доступ 3 месяца.</p><div class="price-row"><span class="price-now">2 500 ₽</span><span class="price-old">5 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="942797" data-title="Видеокурс «Питание»: 2 500 ₽">Купить</button></article>
+        </div>
+
+        <h3 class="group-title">Отдельно</h3>
+        <div class="program-grid">
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ПЛАН ПИТАНИЯ</div><span class="discount-badge">−50%</span></div><h3>Индивидуальный план питания</h3><p class="program-desc">Персональный расчёт калорий и БЖУ под вашу цель, меню на 1 месяц, рекомендации по заменам продуктов, список продуктов и обучающие материалы.</p><div class="price-row"><span class="price-now">1 500 ₽</span><span class="price-old">3 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="1559161" data-title="Индивидуальный план питания: 1 500 ₽">Купить</button></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Результаты<br><span class="serif">подопечных</span></h2>
+          <p>Фото до и после и отзывы учениц: от снижения веса и формы после родов до чемпионского титула на сцене. Нажмите на карточку, чтобы рассмотреть ближе.</p>
+        </div>
+        <article class="case-featured" aria-label="Кейс: Валерия, набор мышечной массы за 11 месяцев">
+          <div class="case-head">
+            <h3 class="case-name">Валерия</h3>
+            <span class="case-badge">11 месяцев работы</span>
+          </div>
+          <p class="case-text"><strong>Цель: набор мышечной массы и улучшение показателей здоровья, связанных с ухудшением костной структуры.</strong> За 11 месяцев вопрос закрыт: выросла мышечная масса, общий вид и пропорции заметно улучшились, тренинг стал стабильным и качественным, при этом Валерия держит достаточно низкий процент жира. Впечатляющий результат за год, и он виден на фото ниже.</p>
+          <div class="case-metrics" aria-label="Результат Валерии на 15 ноября 2026 года">
+            <div class="case-metric"><strong>53,75 кг</strong><span>вес на 15.11.26</span></div>
+            <div class="case-metric"><strong>91 см</strong><span>бедра</span></div>
+            <div class="case-metric"><strong>69 / 73 см</strong><span>талия / живот</span></div>
+            <div class="case-metric"><strong>50 / 50 см</strong><span>бедро левое / правое</span></div>
+          </div>
+          <div class="case-photos">
+            <div class="case-period">
+              <div class="case-period-label">Ноябрь 2025 <span>до</span></div>
+              <div class="case-pair">
+                <button class="result-open" type="button" aria-label="Открыть фото: Валерия до, ноябрь 2025, вид спереди" data-caption="Валерия: ноябрь 2025, до"><img src="assets/valeria-before-front.jpg" alt="Валерия в ноябре 2025 года до начала работы, вид спереди" loading="lazy" /></button>
+                <button class="result-open" type="button" aria-label="Открыть фото: Валерия до, ноябрь 2025, вид со спины" data-caption="Валерия: ноябрь 2025, до"><img src="assets/valeria-before-back.jpg" alt="Валерия в ноябре 2025 года до начала работы, вид со спины" loading="lazy" /></button>
+              </div>
+            </div>
+            <div class="case-period">
+              <div class="case-period-label">Ноябрь 2026 <span>после</span></div>
+              <div class="case-pair">
+                <button class="result-open" type="button" aria-label="Открыть фото: Валерия после, ноябрь 2026, вид спереди" data-caption="Валерия: ноябрь 2026, после"><img src="assets/valeria-after-front.jpg" alt="Валерия в ноябре 2026 года после 11 месяцев работы, вид спереди, вес 53,75 кг" loading="lazy" /></button>
+                <button class="result-open" type="button" aria-label="Открыть фото: Валерия после, ноябрь 2026, вид со спины" data-caption="Валерия: ноябрь 2026, после"><img src="assets/valeria-after-back.jpg" alt="Валерия в ноябре 2026 года после 11 месяцев работы, вид со спины, замеры: бедра 91 см, талия 69/73 см, бедро 50/50 см" loading="lazy" /></button>
+              </div>
+            </div>
+          </div>
+        </article>
+        <div class="results-grid">
+          <figure class="result-card"><button class="result-open" type="button" aria-label="Открыть карточку: Любовь Аксёнова: снижение веса" data-caption="Любовь Аксёнова: снижение веса"><img src="assets/result-1.jpg" alt="Результат Любови Аксёновой: фото до и после работы над весом" loading="lazy" /></button><figcaption>Любовь Аксёнова<span>снижение веса: фото до и после</span></figcaption></figure>
+          <figure class="result-card"><button class="result-open" type="button" aria-label="Открыть карточку: Любовь Аксёнова: отзыв" data-caption="Любовь Аксёнова: отзыв"><img src="assets/result-2.jpg" alt="Отзыв Любови Аксёновой о работе в проекте DreamBody" loading="lazy" /></button><figcaption>Любовь Аксёнова<span>её отзыв о проекте</span></figcaption></figure>
+          <figure class="result-card"><button class="result-open" type="button" aria-label="Открыть карточку: Юлиана Милосская: форма после родов" data-caption="Юлиана Милосская: форма после родов"><img src="assets/result-3.jpg" alt="Результат Юлианы Милосской: фото до и после, восстановление формы после родов" loading="lazy" /></button><figcaption>Юлиана Милосская<span>форма после родов: фото и отзыв</span></figcaption></figure>
+          <figure class="result-card"><button class="result-open" type="button" aria-label="Открыть карточку: Юлиана Милосская: отзыв" data-caption="Юлиана Милосская: отзыв"><img src="assets/result-4.jpg" alt="Отзыв Юлианы Милосской о трансформации, продолжение" loading="lazy" /></button><figcaption>Юлиана Милосская<span>отзыв, продолжение</span></figcaption></figure>
+          <figure class="result-card"><button class="result-open" type="button" aria-label="Открыть карточку: Алина Рахматуллина: чемпионка Fitness Bikini" data-caption="Алина Рахматуллина: чемпионка Fitness Bikini"><img src="assets/result-5.jpg" alt="Результат Алины Рахматуллиной: путь от первых тренировок до чемпионки Fitness Bikini" loading="lazy" /></button><figcaption>Алина Рахматуллина<span>чемпионка Fitness Bikini</span></figcaption></figure>
+          <figure class="result-card"><button class="result-open" type="button" aria-label="Открыть карточку: Алина Рахматуллина: отзыв" data-caption="Алина Рахматуллина: отзыв"><img src="assets/result-6.jpg" alt="Отзыв Алины Рахматуллиной о подготовке и выступлениях" loading="lazy" /></button><figcaption>Алина Рахматуллина<span>её отзыв</span></figcaption></figure>
+          <figure class="result-card"><button class="result-open" type="button" aria-label="Открыть карточку: Алёна Ханбекова: выступающая спортсменка" data-caption="Алёна Ханбекова: выступающая спортсменка"><img src="assets/result-7.jpg" alt="Результат Алёны Ханбековой: фото прогресса за год, выступающая спортсменка" loading="lazy" /></button><figcaption>Алёна Ханбекова<span>выступающая спортсменка Fitness Bikini</span></figcaption></figure>
+          <figure class="result-card"><button class="result-open" type="button" aria-label="Открыть карточку: Гульшат: результат ведения" data-caption="Гульшат: результат ведения"><img src="assets/result-8.jpg" alt="Результат Гульшат: фото до и после личного ведения" loading="lazy" /></button><figcaption>Гульшат<span>результат личного ведения</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap about-layout">
+        <div class="about-photo"><img src="assets/real-beach.jpg" alt="Диана Волкова в розовом купальнике на пляже" loading="lazy" /></div>
+        <div class="about-copy">
+          <div class="eyebrow eyebrow-dark">О Диане</div>
+          <h2>Диана Волкова</h2>
+          <p>Основатель проекта db | ACADEMIA dreambody. Профессиональный тренер и специалист в области рационализации питания и тренировочного процесса, более 12 лет практического опыта.</p>
+          <p>Профессиональная спортсменка в категории фитнес-бикини, статус IFBB PRO с 2015 года. Готовит девушек с нуля к соревнованиям по категориям фитнес-бикини и фитнес-модель на профессиональном уровне, в тандеме с мужем Данилом Арсеньевым, профессиональным тренером со стажем более 14 лет.</p>
+          <div class="about-sub">Образование</div>
+          <ul class="about-list">
+            <li>Учебный центр World Class: профессиональное обучение на фитнес-тренера. В программе: анатомия и физиология, биомеханика движений, методика построения тренировочных программ, техника упражнений и контроль её выполнения, прогрессия нагрузки, работа с клиентами разного уровня подготовки и разного состояния здоровья</li>
+            <li>Московский институт психоанализа (МИП), направление «Рационализация питания и коррекция пищевого поведения»</li>
+            <li>Школа научного подхода в нутрициологии BodyCoach под руководством Алексея Бурлакова</li>
+            <li>Институт психотерапии и клинической психологии (IPCP), курс по расстройствам пищевого поведения под руководством Алексея Красикова</li>
+          </ul>
+          <div class="about-sub">Курсы и семинары</div>
+          <ul class="about-list">
+            <li>Школа тренеров World Class</li>
+            <li>Курсы Виктора Козлова</li>
+            <li>Курсы John Jewett</li>
+            <li>Семинары и офлайн обучение во Флориде</li>
+            <li>Различные онлайн и офлайн курсы по тренировочному процессу</li>
+          </ul>
+          <div class="about-sub">Не только сцена</div>
+          <p>С людьми без соревновательных целей Диана работает над снижением веса, набором мышечной массы, режимом тренировок и питанием без диетического фанатизма, помогая выстроить устойчивые здоровые привычки. Особое внимание она уделяет клиентам с расстройствами пищевого поведения.</p>
+          <div class="about-mission"><strong>Миссия</strong><p>Помогать людям строить тело и сознание без фанатизма и перегибов, через уважение к организму, глубокое понимание физиологии, учёт индивидуальных особенностей и ментального здоровья.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="wrap">
+        <div class="quote-card">
+          <blockquote>«Форма не должна стоить тебе жизни, в которой нечем дышать».</blockquote>
+          <p>Поэтому здесь нет культа идеальности. Есть стратегия, знания и действия, которые можно повторять долго.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="plans" id="plans">
+      <div class="wrap">
+        <button class="plans-toggle" id="plans-toggle" type="button" aria-expanded="false" aria-controls="plans-body">
+          <span class="plans-toggle-text"><strong>Личное ведение</strong><span>Цель: набор мышц, сжигание жира, работа с пищевым поведением</span><span>Форматы сопровождения и цены: посмотреть</span></span>
+          <span class="plans-toggle-arrow" aria-hidden="true">⌄</span>
+        </button>
+        <div class="plans-body" id="plans-body">
+          <div class="plans-body-inner">
+            <div class="plans-body-pad">
+        <div class="section-head">
+          <h2>Выбери глубину<br><span class="serif">поддержки</span></h2>
+          <p>Личное сопровождение Diana: ведение с ежедневными отчётами, ведение с отчётами раз в неделю и разовая консультация. Состав и цены как на текущем сайте.</p>
+        </div>
+        <div class="plan-grid">
+          <article class="plan featured"><div class="plan-name">ВЕДЕНИЕ · ЕЖЕДНЕВНЫЕ ОТЧЁТЫ</div><div class="price">35 000 <small>₽ / мес</small></div><div class="package">3 месяца одной оплатой: 90 000 ₽</div><ul><li>Видеоконсультация 1–2 часа и выявление целей</li><li>Персональный тренировочный план</li><li>Доступ в личный кабинет с тренировками и видео техники</li><li>Структура питания под цель: расчёт калорийности и БЖУ</li><li>Ежедневное общение в чате Telegram: ответы на все вопросы, проверка отчётов по питанию и технике, корректировка действий</li><li>Обучающие материалы, бонусы и лекции по питанию</li></ul><div class="plan-actions"><button class="button gc-open" type="button" data-widget="1433445" data-title="Ведение с ежедневными отчётами · 1 месяц: 35 000 ₽">Купить 1 месяц · 35 000 ₽</button><button class="button gc-open" type="button" data-widget="1433446" data-title="Ведение с ежедневными отчётами · 3 месяца: 90 000 ₽">Купить 3 месяца · 90 000 ₽</button></div></article>
+          <article class="plan"><div class="plan-name">ВЕДЕНИЕ · ОТЧЁТЫ РАЗ В НЕДЕЛЮ</div><div class="price">25 000 <small>₽ / мес</small></div><div class="package">3 месяца одной оплатой: 60 000 ₽</div><ul><li>Выявление целей по анкете и общению в личном чате Telegram</li><li>Персональный тренировочный план с объяснением всех действий</li><li>Доступ в личный кабинет с тренировками и видео техники</li><li>Структура питания под цель: расчёт калорийности и БЖУ</li><li>Общение в чате раз в неделю: ответы на вопросы, проверка отчётов по питанию и технике, корректировка действий</li><li>Обучающие материалы, бонусы и лекции по питанию</li></ul><div class="plan-actions"><button class="button gc-open" type="button" data-widget="1433447" data-title="Ведение с отчётами раз в неделю · 1 месяц: 25 000 ₽">Купить 1 месяц · 25 000 ₽</button><button class="button gc-open" type="button" data-widget="1433448" data-title="Ведение с отчётами раз в неделю · 3 месяца: 60 000 ₽">Купить 3 месяца · 60 000 ₽</button></div></article>
+          <article class="plan"><div class="plan-name">ПЕРСОНАЛЬНАЯ КОНСУЛЬТАЦИЯ</div><div class="price">15 000 <small>₽ разово</small></div><div class="package">Видеоконсультация 1–2 часа</div><ul><li>Разбор вашей ситуации: подготовка к соревнованиям, жиросжигание, набор массы, питание и тренировочный процесс</li><li>Персональный тренировочный цикл на 16 недель</li><li>Структура питания под цель</li><li>Доступ в личный кабинет с тренировками и обучающими материалами на 3 месяца</li><li>Бонусы и лекции по питанию</li></ul><div class="plan-actions"><button class="button gc-open" type="button" data-widget="1180068" data-title="Персональная консультация: 15 000 ₽">Купить консультацию</button></div></article>
+        </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap faq-layout">
+        <h2>Коротко о<br><span class="serif">главном</span></h2>
+        <div class="faq-list">
+          <div class="faq-item open"><button class="faq-q" type="button" aria-expanded="true"><span>Подойдёт ли программа новичку?</span><span>+</span></button><div class="faq-a"><p>Да. Нагрузка и сложность упражнений выбираются по текущему уровню, а техника разбирается последовательно.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Нужно ли строго считать калории?</span><span>+</span></button><div class="faq-a"><p>Нет, строго считать не обязательно. Есть разные форматы учёта еды: подсчёт калорий и БЖУ, метод ладони, фотоотчёты. Я учу выбирать формат под вашу жизнь и пользоваться им спокойно, без фанатизма и жизни по калькулятору.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Где проходит сопровождение?</span><span>+</span></button><div class="faq-a"><p>Личные отчёты и обратная связь проходят в Telegram, а в приложении лежат материалы купленных программ и курсов: тренировки, видео техники и лекции.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Можно ли начать только с материалов?</span><span>+</span></button><div class="faq-a"><p>Да. Доступ зависит от выбранного продукта, а при желании можно перейти к персональному сопровождению.</p></div></div>
+          <div class="faq-item"><button class="faq-q" type="button" aria-expanded="false"><span>Как проходит оплата?</span><span>+</span></button><div class="faq-a"><p>Оплата проходит онлайн через GetCourse: нажмите «Купить» на карточке продукта, и форма оплаты откроется прямо на сайте. Оплатить можно картой в любой валюте, банк сам пересчитает сумму в рубли по своему курсу. После оплаты доступ к материалам открывается в приложении DreamBody.</p></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-main">
+        <h2>Тело меняется.<br><span class="serif" style="color:var(--peach-soft)">Опора остаётся.</span></h2>
+        <div class="footer-actions">
+          <a class="button button-primary" href="https://t.me/diana_volkowa" target="_blank" rel="noopener">Обсудить формат</a>
+          <a class="button button-ghost" href="https://t.me/DreamBodyAcademia_bot" target="_blank" rel="noopener">Задать вопрос</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><span>db | ACADEMIA dreambody</span><button class="privacy-link" type="button" id="privacy-open">Политика конфиденциальности</button><a href="mailto:dreambodyteamdi@gmail.com">dreambodyteamdi@gmail.com</a></div>
+    </div>
+  </footer>
+
+  <div class="gc-modal" id="gc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="gc-modal-title">
+    <div class="gc-panel">
+      <div class="gc-head">
+        <p class="gc-title" id="gc-modal-title">Оплата</p>
+        <button class="gc-close" type="button" aria-label="Закрыть форму оплаты">×</button>
+      </div>
+      <p class="gc-currency">Оплатить можно картой в любой валюте: банк сам пересчитает сумму в рубли по своему курсу.</p>
+      <div id="gc-modal-body"></div>
+    </div>
+  </div>
+
+  <div class="gc-modal" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="gc-panel gc-panel-wide lightbox-panel">
+      <div class="gc-head">
+        <p class="gc-title" id="lightbox-caption">Результат подопечной</p>
+        <button class="gc-close" type="button" aria-label="Закрыть просмотр карточки">×</button>
+      </div>
+      <img id="lightbox-img" alt="" />
+    </div>
+  </div>
+
+  <div class="gc-modal" id="privacy-modal" hidden role="dialog" aria-modal="true" aria-labelledby="privacy-title">
+    <div class="gc-panel gc-panel-wide">
+      <div class="gc-head">
+        <p class="gc-title" id="privacy-title">Политика конфиденциальности</p>
+        <button class="gc-close" type="button" aria-label="Закрыть политику конфиденциальности">×</button>
+      </div>
+      <div class="pp-body">
+        <p>Эта политика описывает, какие данные собирает сайт проекта db | ACADEMIA dreambody, зачем они нужны и кому передаются. Дата редакции: 28 ноября 2026 года.</p>
+        <h3>1. Кто отвечает за данные</h3>
+        <p>Оператор данных: проект db | ACADEMIA dreambody (Диана Волкова). По всем вопросам о ваших данных пишите на почту dreambodyteamdi@gmail.com.</p>
+        <h3>2. Какие данные собирает сайт</h3>
+        <p><strong>Данные заказа.</strong> Когда вы оформляете покупку, вы вводите имя, адрес электронной почты и телефон в форме оплаты сервиса GetCourse. Эти данные нужны, чтобы провести оплату и открыть вам доступ к купленным материалам.</p>
+        <p><strong>Cookies и технические данные.</strong> Сайт сохраняет cookies и получает технические сведения: адрес IP, тип браузера и устройства, посещённые страницы и время визита.</p>
+        <p><strong>Аналитика.</strong> На сайте работают Яндекс.Метрика и Meta Pixel. Они собирают обезличенную статистику: какие страницы смотрят посетители, откуда они приходят и какие кнопки нажимают.</p>
+        <h3>3. Зачем нужны данные</h3>
+        <ul>
+          <li>оформление и оплата заказа;</li>
+          <li>предоставление доступа к купленным программам, курсам и материалам;</li>
+          <li>связь с вами по заказу и ответы службы поддержки;</li>
+          <li>улучшение сайта и оценка эффективности рекламы.</li>
+        </ul>
+        <p>Мы не продаём ваши данные и не передаём их третьим лицам для их собственной рекламы.</p>
+        <h3>4. Кому передаются данные</h3>
+        <p><strong>GetCourse</strong> обрабатывает оплату и предоставляет доступ к материалам. После передачи данных на стороне GetCourse действует его собственная политика конфиденциальности.</p>
+        <p><strong>Яндекс и Meta</strong> получают обезличенные данные аналитики через Яндекс.Метрику и Meta Pixel.</p>
+        <p>В остальных случаях данные передаются только тогда, когда этого требует закон.</p>
+        <h3>5. Cookies</h3>
+        <p>Вы можете отключить cookies в настройках браузера. После этого точность аналитики может снизиться, а оформление заказа продолжит работать через GetCourse.</p>
+        <h3>6. Хранение данных</h3>
+        <p>Данные заказа хранятся у GetCourse по его правилам и срокам. Данные аналитики хранятся в системах Яндекс.Метрики и Meta в обезличенном виде.</p>
+        <h3>7. Ваши права</h3>
+        <p>Вы вправе запросить копию своих данных, исправить их или удалить, а также отозвать согласие на обработку. Для этого напишите на dreambodyteamdi@gmail.com, и мы выполним запрос в разумный срок.</p>
+        <h3>8. Возраст</h3>
+        <p>Сайт и его продукты предназначены для лиц старше 18 лет.</p>
+        <h3>9. Изменения политики</h3>
+        <p>Если политика изменится, новая редакция появится в этом окне с указанием даты. Продолжая пользоваться сайтом после обновления, вы принимаете новую редакцию.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      var menuBtn=document.querySelector('.menu-button');
+      var nav=document.getElementById('nav');
+      menuBtn.addEventListener('click',function(){
+        var open=nav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded',String(open));
+      });
+      nav.querySelectorAll('a').forEach(function(link){link.addEventListener('click',function(){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');});});
+
+      var plansToggle=document.getElementById('plans-toggle');
+      var plansSection=document.getElementById('plans');
+      if(plansToggle&&plansSection){
+        plansToggle.addEventListener('click',function(){
+          var open=plansSection.classList.toggle('open');
+          plansToggle.setAttribute('aria-expanded',String(open));
+        });
+      }
+
+      document.querySelectorAll('.tab').forEach(function(tab){
+        tab.addEventListener('click',function(){
+          var filter=tab.getAttribute('data-filter');
+          document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active');t.setAttribute('aria-selected','false');});
+          tab.classList.add('active');tab.setAttribute('aria-selected','true');
+          document.querySelectorAll('.program-card').forEach(function(card){card.hidden=filter!=='all'&&card.getAttribute('data-kind')!==filter;});
+        });
+      });
+
+      document.querySelectorAll('.faq-q').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var item=btn.closest('.faq-item');
+          var next=!item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');i.querySelector('.faq-q').setAttribute('aria-expanded','false');});
+          if(next){item.classList.add('open');btn.setAttribute('aria-expanded','true');}
+        });
+      });
+
+      function wireModal(modal,openers){
+        if(!modal){return;}
+        var closeBtn=modal.querySelector('.gc-close');
+        var lastFocus=null;
+        function openModal(from){
+          lastFocus=from||document.activeElement;
+          modal.hidden=false;
+          document.body.style.overflow='hidden';
+          if(closeBtn){closeBtn.focus();}
+        }
+        function closeModal(){
+          modal.hidden=true;
+          document.body.style.overflow='';
+          if(lastFocus&&lastFocus.focus){lastFocus.focus();}
+        }
+        openers.forEach(function(op){
+          if(op){op.addEventListener('click',function(){openModal(op);});}
+        });
+        if(closeBtn){closeBtn.addEventListener('click',closeModal);}
+        modal.addEventListener('click',function(e){if(e.target===modal){closeModal();}});
+        document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden){closeModal();}});
+        return {open:openModal,close:closeModal};
+      }
+
+      var lightbox=document.getElementById('lightbox');
+      var lightboxImg=document.getElementById('lightbox-img');
+      var lightboxCaption=document.getElementById('lightbox-caption');
+      var lightboxApi=wireModal(lightbox,[]);
+      document.querySelectorAll('.result-open').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          var img=btn.querySelector('img');
+          if(!img||!lightboxApi){return;}
+          lightboxImg.src=img.getAttribute('src');
+          lightboxImg.alt=img.getAttribute('alt')||'';
+          lightboxCaption.textContent=btn.getAttribute('data-caption')||'Результат подопечной';
+          lightboxApi.open(btn);
+        });
+      });
+
+      wireModal(document.getElementById('privacy-modal'),[document.getElementById('privacy-open')]);
+    })();
+  </script>
+  <script>
+    (function(){
+      var modal=document.getElementById('gc-modal');
+      if(!modal){return;}
+      var body=document.getElementById('gc-modal-body');
+      var titleEl=document.getElementById('gc-modal-title');
+      var closeBtn=modal.querySelector('.gc-close');
+      var lastFocus=null;
+      var loadTimer=null;
+      var activeFrame=null;
+      var GC_ORIGIN='https://user.dreambodyacademia.com';
+      function widgetUrl(id){
+        return GC_ORIGIN+'/pl/lite/widget/widget?id='+encodeURIComponent(id)
+          +'&ref='+encodeURIComponent(document.referrer||'')
+          +'&loc='+encodeURIComponent(window.location.href);
+      }
+      /* GetCourse форма сама сообщает свою высоту через postMessage — подстраиваем iframe */
+      window.addEventListener('message',function(e){
+        if(e.origin!==GC_ORIGIN||!activeFrame){return;}
+        var h=e.data&&e.data.height;
+        if(h&&isFinite(h)){activeFrame.style.height=(+h)+'px';}
+      });
+      function openWidget(id,titleText){
+        if(loadTimer){clearTimeout(loadTimer);loadTimer=null;}
+        lastFocus=document.activeElement;
+        titleEl.textContent=titleText||'Оплата';
+        body.innerHTML='';
+        var loading=document.createElement('div');
+        loading.className='gc-loading';
+        loading.textContent='Загружаю форму оплаты…';
+        body.appendChild(loading);
+        var holder=document.createElement('div');
+        holder.className='gc-holder';
+        body.appendChild(holder);
+        var url=widgetUrl(id);
+        var frame=document.createElement('iframe');
+        frame.src=url;
+        frame.title='Форма оплаты GetCourse';
+        frame.style.height='560px';
+        frame.setAttribute('allow','payment *; clipboard-write');
+        activeFrame=frame;
+        var loaded=false;
+        function showError(){
+          if(loaded){return;}
+          loading.style.display='block';
+          loading.classList.add('gc-error');
+          loading.textContent='';
+          var msg=document.createElement('div');
+          msg.textContent='Форма оплаты не загрузилась. Проверьте соединение и попробуйте ещё раз или откройте оплату в новой вкладке.';
+          loading.appendChild(msg);
+          var retry=document.createElement('button');
+          retry.type='button';
+          retry.className='program-buy';
+          retry.textContent='Попробовать ещё раз';
+          retry.addEventListener('click',function(){openWidget(id,titleText);});
+          loading.appendChild(retry);
+        }
+        frame.addEventListener('load',function(){
+          loaded=true;
+          if(loadTimer){clearTimeout(loadTimer);loadTimer=null;}
+          loading.style.display='none';
+        });
+        loadTimer=setTimeout(showError,15000);
+        holder.appendChild(frame);
+        var alt=document.createElement('p');
+        alt.className='gc-alt';
+        alt.appendChild(document.createTextNode('Форма не открывается? '));
+        var altLink=document.createElement('a');
+        altLink.href=url;
+        altLink.target='_blank';
+        altLink.rel='noopener';
+        altLink.textContent='Открыть оплату в новой вкладке';
+        alt.appendChild(altLink);
+        body.appendChild(alt);
+        modal.hidden=false;
+        document.body.style.overflow='hidden';
+        closeBtn.focus();
+      }
+      function closeWidget(){
+        if(loadTimer){clearTimeout(loadTimer);loadTimer=null;}
+        activeFrame=null;
+        modal.hidden=true;
+        body.innerHTML='';
+        document.body.style.overflow='';
+        if(lastFocus&&lastFocus.focus){lastFocus.focus();}
+      }
+      document.querySelectorAll('.gc-open').forEach(function(btn){
+        btn.addEventListener('click',function(){
+          openWidget(btn.getAttribute('data-widget'),btn.getAttribute('data-title'));
+        });
+      });
+      closeBtn.addEventListener('click',closeWidget);
+      modal.addEventListener('click',function(e){if(e.target===modal){closeWidget();}});
+      document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!modal.hidden){closeWidget();}});
+    })();
+  </script>
+  </body>
+</html>
