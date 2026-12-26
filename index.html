@@ -57,10 +57,10 @@
     .nav-cta{border:1px solid var(--line);padding:10px 16px;border-radius:999px;color:var(--ink)!important;background:var(--surface)}
     .menu-button{display:none;border:1px solid rgba(255,255,255,.28);background:rgba(12,12,11,.7);color:#fff;border-radius:999px;padding:9px 14px;cursor:pointer;min-height:36px}
 
-    .hero{min-height:760px;border-radius:0 0 52px 52px;background:var(--dark);color:var(--on-dark);position:relative;overflow:hidden}
+    .hero{min-height:900px;border-radius:0 0 52px 52px;background:var(--dark);color:var(--on-dark);position:relative;overflow:hidden}
     .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,8,.98) 0%,rgba(9,9,8,.84) 43%,rgba(9,9,8,.15) 75%,rgba(9,9,8,.05));z-index:1}
     .hero-image{position:absolute;inset:0 0 0 38%;width:62%;height:100%;object-fit:cover;object-position:center 18%}
-    .hero-inner{position:relative;z-index:2;min-height:680px;display:flex;align-items:center;padding:72px 0 96px}
+    .hero-inner{position:relative;z-index:2;min-height:820px;display:flex;align-items:center;padding:72px 0 96px}
     .hero-copy{width:min(640px,60%)}
     .eyebrow{display:flex;align-items:center;gap:12px;color:var(--peach-soft);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
     .eyebrow::before{content:"";width:44px;height:1px;background:currentColor}
@@ -301,10 +301,10 @@
       .topline nav{position:absolute;left:0;right:0;top:66px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:none;box-shadow:var(--shadow)}
       .topline nav.open{display:grid;gap:4px}
       .topline nav a{padding:11px 12px;min-height:36px;display:flex;align-items:center}
-      .hero{min-height:810px}
+      .hero{min-height:980px}
       .hero::before{background:linear-gradient(180deg,rgba(9,9,8,.35),rgba(9,9,8,.96) 61%)}
       .hero-image{inset:0;width:100%;height:63%;object-position:center 12%}
-      .hero-inner{align-items:flex-end;min-height:730px;padding-bottom:130px}
+      .hero-inner{align-items:flex-end;min-height:900px;padding-bottom:130px}
       .hero-copy{width:100%}
       .hero-lead{max-width:620px}
       .hero-stats{grid-template-columns:repeat(3,auto);gap:15px}
@@ -322,8 +322,8 @@
     @media(max-width:620px){
       .wrap{width:min(100% - 24px,1200px)}
       section{padding:78px 0}
-      .hero{border-radius:0 0 30px 30px;min-height:760px}
-      .hero-inner{min-height:690px;padding-bottom:138px}
+      .hero{border-radius:0 0 30px 30px;min-height:940px}
+      .hero-inner{min-height:870px;padding-bottom:138px}
       h1{font-size:49px}
       .hero-lead{font-size:16px}
       .actions .button{width:100%}
@@ -404,6 +404,11 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
             <a class="button button-ghost" href="#app">Посмотреть приложение</a>
+          </div>
+          <div class="sale" aria-label="Новогодняя скидка 25 процентов">
+            <div class="sale-flame" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 6l-3.4 5.2L22 14l-6.4 1.2L18 21l-6-3.4L6 21l2.4-5.8L2 14l5.4-2.8L4 6l6.2 2.2L12 2z"/></svg></div>
+            <div class="sale-text"><div class="sale-big">Новогодняя скидка −25%</div><div class="sale-small">На вебинары, курсы и продукты до 10 января. Скидка уже учтена в цене при оплате, промокод не нужен.</div></div>
+            <a class="sale-btn" href="#programs">Смотреть программы</a>
           </div>
         </div>
       </div>
@@ -500,25 +505,28 @@
           <h2>Готовые<br><span class="serif">программы</span></h2>
           <p>Вебинары и курсы, которые можно проходить в своём ритме, без личного сопровождения. Выберите тему и оплатите онлайн.</p>
         </div>
+        <div class="sale sale-plans" aria-label="Скидка 25 процентов до 10 января">
+          <div class="sale-text"><div class="sale-big">−25% до 10 января</div><div class="sale-small">Скидка действует на вебинары, курсы и продукты ниже. Цены уже со скидкой, промокод не нужен.</div></div>
+        </div>
         <h3 class="group-title">Вебинары</h3>
         <div class="program-grid">
-          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div></div><h3>Увеличение ягодичных мышц</h3><p class="program-desc">Теория роста ягодиц и техника на практике: как построить тренировку, чтобы ягодицы росли. После вебинара остаётся авторский план тренировок. Доступ 3 месяца.</p><div class="price-row"><span class="price-now">5 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="1289430" data-title="Вебинар «Увеличение ягодичных мышц»: 5 000 ₽">Купить</button></article>
-          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div></div><h3>Питание 2.0: Реверсивная диета</h3><p class="program-desc">Как выходить из дефицита без отката: реверс при похудении, поддержании, подготовке и выходе из сушки. Метаболическая адаптация, манипуляции с БЖУ, рефиды и читмилы, кардио и активность. Доступ 6 месяцев.</p><div class="price-row"><span class="price-now">6 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="939295" data-title="Вебинар «Питание 2.0: Реверсивная диета»: 6 000 ₽">Купить</button></article>
-          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div></div><h3>Набор мышечной массы</h3><p class="program-desc">Как тренироваться на массу: повторения и объём, отказ и предотказ, рабочий вес и прогрессия. Плато, темп, амплитуда, отдых и связь «мозг и мышцы». Доступ 6 месяцев.</p><div class="price-row"><span class="price-now">6 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940372" data-title="Вебинар «Набор мышечной массы»: 6 000 ₽">Купить</button></article>
-          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div></div><h3>Что делать с питанием и как подобрать рацион исходя из своих целей</h3><p class="program-desc">Базовый вебинар о питании: как подобрать рацион под свою цель, с чего начать и как выстроить еду на каждый день без путаницы в правилах.</p><div class="price-row"><span class="price-now">2 500 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="1279775" data-title="Вебинар «Что делать с питанием и как подобрать рацион исходя из своих целей»: 5 000 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div><span class="discount-badge">−25%</span></div><h3>Увеличение ягодичных мышц</h3><p class="program-desc">Теория роста ягодиц и техника на практике: как построить тренировку, чтобы ягодицы росли. После вебинара остаётся авторский план тренировок. Доступ 3 месяца.</p><div class="price-row"><span class="price-now">3 750 ₽</span><span class="price-old">5 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="1289430" data-title="Вебинар «Увеличение ягодичных мышц»: 3 750 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div><span class="discount-badge">−25%</span></div><h3>Питание 2.0: Реверсивная диета</h3><p class="program-desc">Как выходить из дефицита без отката: реверс при похудении, поддержании, подготовке и выходе из сушки. Метаболическая адаптация, манипуляции с БЖУ, рефиды и читмилы, кардио и активность. Доступ 6 месяцев.</p><div class="price-row"><span class="price-now">4 500 ₽</span><span class="price-old">6 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="939295" data-title="Вебинар «Питание 2.0: Реверсивная диета»: 4 500 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div><span class="discount-badge">−25%</span></div><h3>Набор мышечной массы</h3><p class="program-desc">Как тренироваться на массу: повторения и объём, отказ и предотказ, рабочий вес и прогрессия. Плато, темп, амплитуда, отдых и связь «мозг и мышцы». Доступ 6 месяцев.</p><div class="price-row"><span class="price-now">4 500 ₽</span><span class="price-old">6 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940372" data-title="Вебинар «Набор мышечной массы»: 4 500 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВЕБИНАР</div><span class="discount-badge">−25%</span></div><h3>Что делать с питанием и как подобрать рацион исходя из своих целей</h3><p class="program-desc">Базовый вебинар о питании: как подобрать рацион под свою цель, с чего начать и как выстроить еду на каждый день без путаницы в правилах.</p><div class="price-row"><span class="price-now">1 875 ₽</span><span class="price-old">2 500 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="1279775" data-title="Вебинар «Что делать с питанием и как подобрать рацион исходя из своих целей»: 1 875 ₽">Купить</button></article>
         </div>
 
         <h3 class="group-title">Курсы</h3>
         <div class="program-grid">
-          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">КУРС</div></div><h3>Набор мышечной массы</h3><p class="program-desc">Тренировочный план для зала на 5 дней с видео техники. Видеоуроки по питанию и 30 обучающих уроков в подарок: психология и РПП, реабилитация и осанка, коучинг самооценки, диетология и эндокринология. Доступ 3 месяца.</p><div class="price-row"><span class="price-now">5 900 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940378" data-title="Курс «Набор мышечной массы»: 5 900 ₽">Купить</button></article>
-          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">КУРС</div></div><h3>Эффективное жиросжигание</h3><p class="program-desc">Тренировочный план для зала с видео техники, направленный на жиросжигание. Видеоуроки по питанию и 30 обучающих уроков в подарок: психология и РПП, реабилитация и осанка, коучинг самооценки, диетология и эндокринология. Доступ 3 месяца.</p><div class="price-row"><span class="price-now">5 900 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940375" data-title="Курс «Эффективное жиросжигание»: 5 900 ₽">Купить</button></article>
-          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">КУРС</div></div><h3>Home Training</h3><p class="program-desc">Тренировки дома, без зала. Видеолекции по рациону и адаптации, тренировки, блок от врача-реабилитолога и раздел «Знания». Доступ 3 месяца.</p><div class="price-row"><span class="price-now">5 900 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940382" data-title="Курс «Home Training»: 5 900 ₽">Купить</button></article>
-          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВИДЕОКУРС</div></div><h3>Питание</h3><p class="program-desc">Как выстроить своё питание: своя калорийность и БЖУ, продуктовая корзина, подсчёт калорий и питание без подсчёта. Читмилы и рефиды, питание в общепите, контроль аппетита и раздел «Знания». Доступ 3 месяца.</p><div class="price-row"><span class="price-now">5 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="942797" data-title="Видеокурс «Питание»: 2 500 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">КУРС</div><span class="discount-badge">−25%</span></div><h3>Набор мышечной массы</h3><p class="program-desc">Тренировочный план для зала на 5 дней с видео техники. Видеоуроки по питанию и 30 обучающих уроков в подарок: психология и РПП, реабилитация и осанка, коучинг самооценки, диетология и эндокринология. Доступ 3 месяца.</p><div class="price-row"><span class="price-now">4 425 ₽</span><span class="price-old">5 900 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940378" data-title="Курс «Набор мышечной массы»: 4 425 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">КУРС</div><span class="discount-badge">−25%</span></div><h3>Эффективное жиросжигание</h3><p class="program-desc">Тренировочный план для зала с видео техники, направленный на жиросжигание. Видеоуроки по питанию и 30 обучающих уроков в подарок: психология и РПП, реабилитация и осанка, коучинг самооценки, диетология и эндокринология. Доступ 3 месяца.</p><div class="price-row"><span class="price-now">4 425 ₽</span><span class="price-old">5 900 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940375" data-title="Курс «Эффективное жиросжигание»: 4 425 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">КУРС</div><span class="discount-badge">−25%</span></div><h3>Home Training</h3><p class="program-desc">Тренировки дома, без зала. Видеолекции по рациону и адаптации, тренировки, блок от врача-реабилитолога и раздел «Знания». Доступ 3 месяца.</p><div class="price-row"><span class="price-now">4 425 ₽</span><span class="price-old">5 900 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="940382" data-title="Курс «Home Training»: 4 425 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ВИДЕОКУРС</div><span class="discount-badge">−25%</span></div><h3>Питание</h3><p class="program-desc">Как выстроить своё питание: своя калорийность и БЖУ, продуктовая корзина, подсчёт калорий и питание без подсчёта. Читмилы и рефиды, питание в общепите, контроль аппетита и раздел «Знания». Доступ 3 месяца.</p><div class="price-row"><span class="price-now">3 750 ₽</span><span class="price-old">5 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="942797" data-title="Видеокурс «Питание»: 3 750 ₽">Купить</button></article>
         </div>
 
         <h3 class="group-title">Отдельно</h3>
         <div class="program-grid">
-          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ПЛАН ПИТАНИЯ</div></div><h3>Индивидуальный план питания</h3><p class="program-desc">Персональный расчёт калорий и БЖУ под вашу цель, меню на 1 месяц, рекомендации по заменам продуктов, список продуктов и обучающие материалы.</p><div class="price-row"><span class="price-now">3 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="1559161" data-title="Индивидуальный план питания: 3 000 ₽">Купить</button></article>
+          <article class="program-card catalog-card"><div class="card-top"><div class="program-meta">ПЛАН ПИТАНИЯ</div><span class="discount-badge">−25%</span></div><h3>Индивидуальный план питания</h3><p class="program-desc">Персональный расчёт калорий и БЖУ под вашу цель, меню на 1 месяц, рекомендации по заменам продуктов, список продуктов и обучающие материалы.</p><div class="price-row"><span class="price-now">2 250 ₽</span><span class="price-old">3 000 ₽</span></div><button class="program-buy gc-open" type="button" data-widget="1559161" data-title="Индивидуальный план питания: 2 250 ₽">Купить</button></article>
         </div>
       </div>
     </section>
