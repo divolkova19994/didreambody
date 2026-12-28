@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Программа тренировок на 4 месяца — DreamBody</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:#0a0a0b;color:#fff;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  .hidden{display:none!important}
+
+  /* ---------- Peach start / gate ---------- */
+  .gate{min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+    padding:28px 20px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:
+      radial-gradient(120% 70% at 85% -10%,#ffe9d6 0%,transparent 55%),
+      radial-gradient(90% 60% at -10% 110%,#ff9d7a 0%,transparent 55%),
+      linear-gradient(160deg,#ffdcc7 0%,#ffb894 58%,#ff9e7d 100%);
+    color:#2b1408}
+  .gate-inner{width:100%;max-width:520px;margin:0 auto}
+  .brand{font-family:"Unbounded",sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:lowercase}
+  .brand span{opacity:.55}
+  .gate h1{font-family:"Unbounded",sans-serif;font-weight:600;font-size:clamp(30px,8.5vw,46px);
+    line-height:1.12;margin:26px 0 14px;letter-spacing:-.01em}
+  .gate .sub{font-size:17px;line-height:1.5;font-weight:600;color:#5b2c14;margin:0 0 22px;max-width:42ch}
+  .term{display:inline-flex;align-items:center;gap:9px;background:rgba(43,20,8,.9);color:#ffe3d0;
+    border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;margin-bottom:30px}
+  .term i{width:8px;height:8px;border-radius:50%;background:#7ee2a0;flex:none}
+  .code-label{display:block;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:9px;color:#6b3418}
+  .code-row{display:flex;gap:10px}
+  .code-row input{flex:1;min-width:0;height:58px;border:2px solid rgba(43,20,8,.28);border-radius:16px;
+    background:rgba(255,255,255,.72);padding:0 18px;font-size:18px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:#2b1408;outline:none}
+  .code-row input:focus{border-color:#2b1408;background:#fff}
+  .code-row input::placeholder{color:rgba(91,44,20,.45);letter-spacing:.06em}
+  .open-btn{height:58px;border:0;border-radius:16px;padding:0 24px;background:#17100c;color:#ffd9c2;
+    font-weight:800;font-size:16px;flex:none}
+  .open-btn:active{transform:scale(.98)}
+  .gate-error{min-height:24px;margin:12px 2px 0;font-weight:800;color:#8f1d1d;font-size:15px}
+  .gate-meta{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
+  .gate-meta div{background:rgba(255,255,255,.45);border:1px solid rgba(43,20,8,.12);border-radius:16px;
+    padding:13px 16px;font-weight:800;font-size:14px}
+  .gate-meta b{display:block;font-family:"Unbounded",sans-serif;font-size:19px;margin-bottom:2px}
+  @media(max-width:430px){.code-row{flex-direction:column}.open-btn{width:100%}}
+
+  /* ---------- Expired ---------- */
+  .expired{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:28px 22px;
+    background:radial-gradient(100% 60% at 80% 0%,#2a1a12 0%,transparent 55%),#0a0a0b;text-align:left}
+  .expired-inner{max-width:520px;margin:0 auto;width:100%}
+  .expired h1{font-family:"Unbounded",sans-serif;font-size:clamp(28px,8vw,42px);line-height:1.15;margin:22px 0 14px}
+  .expired p{color:#c9c2bd;font-size:17px;line-height:1.55;font-weight:600;margin:0}
+
+  /* ---------- Inside: black ---------- */
+  .app{max-width:880px;margin:0 auto;padding:22px 16px 48px}
+  .top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:6px}
+  .top .brand{color:#ffb894}
+  .access-chip{flex:none;background:#1c1c1e;border:1px solid #2c2c2e;color:#d8d2cc;border-radius:999px;
+    padding:8px 13px;font-size:12.5px;font-weight:800;text-align:center;line-height:1.35}
+  .access-chip b{color:#ffb894}
+  .app h1{font-family:"Unbounded",sans-serif;font-weight:600;font-size:clamp(25px,6.4vw,38px);
+    line-height:1.16;margin:18px 0 8px}
+  .app .lead{color:#a8a29c;font-weight:600;font-size:15.5px;line-height:1.5;margin:0 0 20px;max-width:56ch}
+  .lead b{color:#e8e2dc}
+
+  .tabs{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:repeat(5,1fr);gap:7px;
+    padding:12px 0;background:linear-gradient(#0a0a0b 82%,transparent)}
+  .tab{min-height:56px;border:1px solid #2a2a2c;background:#161617;color:#cfc9c3;border-radius:16px;
+    padding:8px 2px;font-weight:800;font-size:13px;line-height:1.25}
+  .tab small{display:block;font-size:10.5px;font-weight:700;color:#8d8781;margin-top:2px;letter-spacing:.02em}
+  .tab.active{background:#ffb894;border-color:#ffb894;color:#2b1408}
+  .tab.active small{color:#7a3d1c}
+
+  .day-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:10px 2px 14px}
+  .day-head h2{font-family:"Unbounded",sans-serif;font-weight:600;font-size:clamp(19px,5vw,25px);margin:0;line-height:1.25}
+  .day-head .count{flex:none;color:#8d8781;font-weight:800;font-size:13px}
+
+  .ex{background:#161617;border:1px solid #262628;border-radius:20px;padding:16px;margin-bottom:11px}
+  .ex-top{display:flex;gap:13px;align-items:flex-start}
+  .num{flex:none;width:34px;height:34px;border-radius:11px;background:#26201c;color:#ffb894;
+    display:grid;place-items:center;font-family:"Unbounded",sans-serif;font-size:14px;font-weight:600}
+  .ex h3{margin:3px 0 7px;font-size:17px;line-height:1.35;font-weight:800}
+  .scheme{display:inline-block;background:#ffb894;color:#2b1408;border-radius:999px;
+    padding:4px 11px;font-size:13px;font-weight:800}
+  .scheme-note{color:#8d8781;font-size:13px;font-weight:700;margin-left:8px}
+
+  .video-btn{margin-top:14px;width:100%;min-height:48px;border:1px solid #333335;background:#1e1e20;color:#fff;
+    border-radius:14px;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px}
+  .video-btn .play{width:26px;height:26px;border-radius:50%;background:#ffb894;color:#2b1408;
+    display:grid;place-items:center;font-size:11px;padding-left:2px;flex:none}
+  .video-soon{margin-top:14px;min-height:48px;border:1px dashed #333335;border-radius:14px;color:#8d8781;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px}
+  .player{margin-top:14px;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9}
+  .player iframe{width:100%;height:100%;border:0;display:block}
+
+  .sets{margin-top:14px;border-top:1px solid #262628;padding-top:12px;display:grid;gap:8px}
+  .set-row{display:grid;grid-template-columns:74px 1fr 1fr;gap:8px;align-items:center}
+  .set-row label{font-size:13px;font-weight:800;color:#a8a29c}
+  .field{position:relative}
+  .field input{width:100%;height:46px;border:1px solid #303032;background:#101011;border-radius:12px;
+    color:#fff;padding:0 34px 0 13px;font-size:16px;font-weight:800;outline:none}
+  .field input:focus{border-color:#ffb894}
+  .field input::placeholder{color:#55504c;font-weight:700}
+  .field span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:#8d8781;
+    font-size:12.5px;font-weight:800;pointer-events:none}
+
+  .foot{margin-top:26px;background:#161617;border:1px solid #262628;border-radius:20px;padding:18px}
+  .foot h3{margin:0 0 8px;font-size:16px;font-weight:800}
+  .foot p{margin:0;color:#a8a29c;font-weight:600;line-height:1.55;font-size:14.5px}
+  .foot p+p{margin-top:8px}
+  @media(min-width:700px){
+    .app{padding:34px 28px 64px}
+    .ex{padding:20px}
+    .sets{grid-template-columns:1fr 1fr}
+    .set-row{grid-template-columns:70px 1fr 1fr}
+  }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Peach start: code entry -->
+<section class="gate" id="gate">
+  <div class="gate-inner">
+    <div class="brand">dream <span>body</span></div>
+    <h1>Программа тренировок на 4&nbsp;месяца</h1>
+    <p class="sub">Пять тренировочных дней от Danil DreamBody. Упражнения, подходы и видео техники в одном месте.</p>
+    <div class="term"><i></i>Доступ: 27 декабря 2026 — 27 апреля 2027</div>
+    <form id="codeForm" autocomplete="off">
+      <label class="code-label" for="codeInput">Код доступа</label>
+      <div class="code-row">
+        <input id="codeInput" type="text" placeholder="Введи код" autocapitalize="characters" spellcheck="false">
+        <button class="open-btn" type="submit">Открыть программу</button>
+      </div>
+      <p class="gate-error" id="gateError" role="alert"></p>
+    </form>
+    <div class="gate-meta">
+      <div><b>5</b>тренировочных дней</div>
+      <div><b>26</b>упражнений</div>
+      <div><b>4</b>месяца доступа</div>
+    </div>
+  </div>
+</section>
+
+<!-- After 27 April 2027 -->
+<section class="expired hidden" id="expired">
+  <div class="expired-inner">
+    <div class="brand" style="color:#ffb894">dream <span>body</span></div>
+    <h1>Доступ к программе закончился</h1>
+    <p>Срок доступа истёк 27 апреля 2027 года. Чтобы продлить программу, напиши Diana.</p>
+  </div>
+</section>
+
+<!-- Inside -->
+<main class="app hidden" id="app">
+  <div class="top">
+    <div class="brand">dream <span>body</span></div>
+    <div class="access-chip" id="accessChip"></div>
+  </div>
+  <h1>Программа на 4&nbsp;месяца</h1>
+  <p class="lead">Программа <b>Danil DreamBody</b>: пять тренировочных дней. Открывай день, смотри видео техники и вписывай вес по каждому подходу.</p>
+
+  <nav class="tabs" id="tabs" aria-label="Дни программы"></nav>
+  <div id="dayView"></div>
+
+  <div class="foot">
+    <h3>Как работать с программой</h3>
+    <p>Вес бери такой, чтобы последние повторения в подходе давались тяжело, но техника не ломалась. Когда все подходы легко заходят на верх диапазона повторений, добавляй вес.</p>
+  </div>
+</main>
+
+<script>
+var ACCESS_CODE = "DREAM2027";
+var ACCESS_END = new Date(2027, 3, 27, 23, 59, 59); // 27 April 2027, end of day
+
+var DAYS = [
+  { title: "Ягодицы и ноги", exercises: [
+    { name: "Жим одной ногой", sets: 2, reps: "10–12", video: "1080045708" },
+    { name: "Румынская тяга со штангой", sets: 2, reps: "10–12", video: "584979291" },
+    { name: "Ягодичный мост, две амплитуды (Hip Thrust)", sets: 2, reps: "10–12", video: null },
+    { name: "Отведение бедра сидя в тренажёре", sets: 2, reps: "10–12", video: null },
+    { name: "Отведение бедра в тренажёре, положение тела «в мостике»", sets: 2, reps: "10–12", video: null }
+  ]},
+  { title: "Верх тела", exercises: [
+    { name: "Жим сидя в Смит", sets: 3, reps: "10–12", video: "603795163" },
+    { name: "Отведения с гантелями в сторону", sets: 3, reps: "10–12", video: null },
+    { name: "Отведение на заднюю дельту в бабочке", sets: 3, reps: "10–12", video: "585078181/5f7a7e5ea1" },
+    { name: "Тяга верхнего блока широким хватом", sets: 3, reps: "10–12", video: "584228177/483b712871" },
+    { name: "Тяга верхнего блока узким хватом", sets: 3, reps: "10–12", video: "584227985/68a1c344b3" },
+    { name: "Тяга в тренажёре сидя", sets: 3, reps: "10–12", video: "585075514/ac6b43340d" }
+  ]},
+  { title: "Ягодицы", exercises: [
+    { name: "Хип-Траст", sets: 2, reps: "8–10", video: null },
+    { name: "Болгарские выпады в Смит", sets: 2, reps: "10–12", video: "872372815" },
+    { name: "Румынская тяга на одну ногу в Смите", sets: 2, reps: "10–12", video: null },
+    { name: "Отведение бедра сидя в тренажёре", sets: 2, reps: "10–12", video: null }
+  ]},
+  { title: "Спина и плечи", exercises: [
+    { name: "Тяга в кроссовере широким хватом с универсальными рукоятками", sets: 3, reps: "10–12", video: null },
+    { name: "Тяга одной рукой в кроссовере", sets: 3, reps: "10–12", video: "584226652" },
+    { name: "Тяга нижнего блока узким хватом", sets: 3, reps: "10–12", video: "584227782" },
+    { name: "Отведения с гантелями в сторону", sets: 3, reps: "10–12", video: null },
+    { name: "Подъёмы перед собой в кроссовере", sets: 3, reps: "10–12", video: "585080621/1720473df0" },
+    { name: "Отведение на заднюю дельту в бабочке", sets: 3, reps: "10–12", video: "585078181/5f7a7e5ea1" }
+  ]},
+  { title: "Ноги и ягодицы", exercises: [
+    { name: "Жим ногами", sets: 2, reps: "10–12", video: "869704953" },
+    { name: "Kas glute bridge (мост в небольшую амплитуду)", sets: 2, reps: "10–12", video: null },
+    { name: "Жим одной ногой", sets: 2, reps: "10–12", video: "1080045708" },
+    { name: "Отведение бедра (средняя, малая и большая ягодичная)", sets: 2, reps: "10–12", video: null },
+    { name: "Отведение бедра сидя в тренажёре", sets: 2, reps: "10–12", video: null }
+  ]}
+];
+
+var weights = {}; // in-session entries, kept while switching days
+var currentDay = 0;
+
+function isExpired() { return new Date() > ACCESS_END; }
+
+function daysLeft() {
+  var ms = ACCESS_END - new Date();
+  return Math.max(0, Math.ceil(ms / 86400000));
+}
+
+function pluralDays(n) {
+  var d10 = n % 10, d100 = n % 100;
+  if (d10 === 1 && d100 !== 11) return "день";
+  if (d10 >= 2 && d10 <= 4 && (d100 < 12 || d100 > 14)) return "дня";
+  return "дней";
+}
+
+function renderTabs() {
+  var tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  DAYS.forEach(function (day, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (i === currentDay ? " active" : "");
+    b.innerHTML = "День " + (i + 1) + "<small>" + day.title + "</small>";
+    b.addEventListener("click", function () {
+      currentDay = i;
+      renderTabs();
+      renderDay();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    tabs.appendChild(b);
+  });
+}
+
+function renderDay() {
+  var day = DAYS[currentDay];
+  var view = document.getElementById("dayView");
+  var html = '<div class="day-head"><h2>День ' + (currentDay + 1) + ". " + day.title + '</h2>' +
+    '<span class="count">' + day.exercises.length + ' упр.</span></div>';
+
+  day.exercises.forEach(function (ex, ei) {
+    html += '<article class="ex"><div class="ex-top"><div class="num">' + (ei + 1) + '</div><div>' +
+      "<h3>" + ex.name + "</h3>" +
+      '<span class="scheme">' + ex.sets + " × " + ex.reps + '</span>' +
+      '<span class="scheme-note">' + ex.sets + " подхода</span>" +
+      "</div></div>";
+
+    if (ex.video) {
+      html += '<button type="button" class="video-btn" data-video="' + ex.video + '">' +
+        '<span class="play">▶</span>Смотреть видео техники</button>' +
+        '<div class="player hidden"></div>';
+    } else {
+      html += '<div class="video-soon">Видео скоро</div>';
+    }
+
+    html += '<div class="sets">';
+    for (var s = 0; s < ex.sets; s++) {
+      var key = currentDay + "-" + ei + "-" + s;
+      var saved = weights[key] || { w: "", r: "" };
+      html += '<div class="set-row"><label>Подход ' + (s + 1) + "</label>" +
+        '<div class="field"><input inputmode="decimal" placeholder="вес" value="' + saved.w +
+          '" data-key="' + key + '" data-kind="w" aria-label="Вес, подход ' + (s + 1) + '"><span>кг</span></div>' +
+        '<div class="field"><input inputmode="numeric" placeholder="' + ex.reps + '" value="' + saved.r +
+          '" data-key="' + key + '" data-kind="r" aria-label="Повторения, подход ' + (s + 1) + '"><span>раз</span></div>' +
+        "</div>";
+    }
+    html += "</div></article>";
+  });
+
+  view.innerHTML = html;
+
+  view.querySelectorAll(".video-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var player = btn.nextElementSibling;
+      if (player.classList.contains("hidden")) {
+        if (!player.querySelector("iframe")) {
+          var f = document.createElement("iframe");
+          f.src = "https://player.vimeo.com/video/" + btn.getAttribute("data-video") + "?autoplay=1&title=0&byline=0&portrait=0";
+          f.allow = "autoplay; fullscreen; picture-in-picture";
+          f.allowFullscreen = true;
+          f.title = "Видео техники";
+          player.appendChild(f);
+        }
+        player.classList.remove("hidden");
+        btn.innerHTML = "Скрыть видео";
+      } else {
+        player.classList.add("hidden");
+        player.innerHTML = "";
+        btn.innerHTML = '<span class="play">▶</span>Смотреть видео техники';
+      }
+    });
+  });
+
+  view.querySelectorAll(".field input").forEach(function (input) {
+    input.addEventListener("input", function () {
+      var key = input.getAttribute("data-key");
+      if (!weights[key]) weights[key] = { w: "", r: "" };
+      weights[key][input.getAttribute("data-kind")] = input.value;
+    });
+  });
+}
+
+function openApp() {
+  document.getElementById("gate").classList.add("hidden");
+  document.getElementById("app").classList.remove("hidden");
+  var left = daysLeft();
+  document.getElementById("accessChip").innerHTML =
+    "Доступ до <b>27.04.2027</b><br>осталось " + left + " " + pluralDays(left);
+  renderTabs();
+  renderDay();
+}
+
+if (isExpired()) {
+  document.getElementById("gate").classList.add("hidden");
+  document.getElementById("expired").classList.remove("hidden");
+}
+
+document.getElementById("codeForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  if (isExpired()) {
+    document.getElementById("gate").classList.add("hidden");
+    document.getElementById("expired").classList.remove("hidden");
+    return;
+  }
+  var code = document.getElementById("codeInput").value.trim().toUpperCase();
+  if (code === ACCESS_CODE) {
+    openApp();
+  } else {
+    document.getElementById("gateError").textContent =
+      "Код не подошёл. Проверь код и попробуй ещё раз.";
+  }
+});
+</script>
+</body>
+</html>
