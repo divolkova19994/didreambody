@@ -48,7 +48,7 @@ input,select,textarea{width:100%;background:#101011;color:#fff;border:1px solid 
 </div>
 
 <h2>Заполнить самой</h2>
-<div class="note"><b>Как это работает, по шагам:</b><br>1. Заполни форму и нажми «Сохранить». Запись сразу появится ниже и сохранится в твоём телефоне или браузере.<br>2. Нажми большую кнопку «Отправить отчёт Diana». Откроется окно отправки, выбери Telegram и Diana. Если окно не открылось, текст отчёта появится на экране, скопируй его и вставь Diana в Telegram.</div>
+<div class="note"><b>Как это работает, по шагам:</b><br>1. Заполни форму и нажми «Сохранить». Запись сразу появится ниже и сохранится в твоём телефоне или браузере.<br>2. Нажми большую кнопку «Отправить отчёт Diana». Откроется окно отправки, выбери Telegram и Diana. Diana откроет ссылку и увидит все твои записи прямо на этой странице.</div>
 <h3>Новый день</h3><form id="dayForm">
 <label>Дата<input type="date" name="date" required></label><label>Калории, ккал<input type="number" name="kcal"></label>
 <label>Белки, г<input type="number" name="p"></label><label>Жиры, г<input type="number" name="f"></label><label>Углеводы, г<input type="number" name="c"></label>
@@ -63,7 +63,7 @@ input,select,textarea{width:100%;background:#101011;color:#fff;border:1px solid 
 <button>Сохранить тренировку</button></form>
 
 <h2>Мои новые записи</h2><div id="entries"></div>
-<button id="reportBtn" style="width:100%;padding:22px;font-size:20px;margin-top:18px">Отправить отчёт Diana</button>
+<button id="reportBtn" style="width:100%;padding:22px;font-size:20px;margin-top:18px">Отправить ссылку Diana</button>
 <p class="muted">Нажми эту кнопку, скачается обновлённый файл со всеми твоими записями внутри. Отправь этот файл Diana в Telegram, она откроет его и увидит, что у тебя поменялось.</p>
 <div class="actions"><button class="ghost" id="exportBtn">Скачать все мои записи</button><button class="ghost" id="copyBtn">Скопировать отчёт для Telegram</button></div>
 <p class="small muted" id="saveMsg"></p>
@@ -81,7 +81,9 @@ const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const MONTHS=["","Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"];
 const MONTHS_SHORT=["","янв","фев","мар","апр","май","июн","июл","авг","сен","окт","ноя","дек"];
 let entries=window.__EMBEDDED_ENTRIES__||[];
+try{const m=location.hash.match(/entries=([^&]+)/);if(m){entries=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));localStorage.setItem("victoria_entries_v1",JSON.stringify(entries));}}catch(e){}
 if(!entries.length){try{entries=JSON.parse(localStorage.getItem("victoria_entries_v1")||"[]")}catch(e){entries=[]}}
+function reportLink(){const encoded=encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(entries)))));return location.origin+location.pathname+"#entries="+encoded;}
 function saveEntries(){try{localStorage.setItem("victoria_entries_v1",JSON.stringify(entries));$("#saveMsg").textContent="Сохранено в этом браузере. Теперь можно отправить отчёт Diana кнопкой выше.";}catch(e){$("#saveMsg").textContent="Браузер не дал сохранить. Нажми «Скачать все мои записи» и пришли файл Diana.";}}
 function parseDays(){
  const rows=DATA["Замеры"].slice(1);let days=[],weeks=[],cur=[];
@@ -226,12 +228,12 @@ $("#woForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=k=
  entries.push({type:"wo",date:g("date"),text:`${g("program")}, ${g("exercise")}: ${g("sets")}`});
  saveEntries();renderEntries();e.target.reset();};
 $("#reportBtn").onclick=async()=>{
- const text=reportText();
+ const link=reportLink();
  let box=document.getElementById("reportTextBox");
- if(!box){box=document.createElement("textarea");box.id="reportTextBox";box.style.cssText="width:100%;min-height:160px;margin-top:14px;font-size:16px;padding:14px;border-radius:14px";$("#reportBtn").after(box);}
- box.value=text;box.style.display="block";
- if(navigator.share){try{await navigator.share({title:"Результат Виктории",text:text});$("#saveMsg").textContent="Отчёт отправлен. Если Diana не получила, скопируй текст ниже и вставь в Telegram.";return;}catch(e){if(e&&e.name==="AbortError"){$("#saveMsg").textContent="Отправка отменена. Текст отчёта ниже, скопируй его и вставь Diana в Telegram.";box.focus();box.select();return;}}}
- try{await navigator.clipboard.writeText(text);$("#saveMsg").textContent="Отчёт скопирован. Вставь его в Telegram и пришли Diana.";}catch(e){$("#saveMsg").textContent="Скопируй текст отчёта ниже и вставь Diana в Telegram.";}
+ if(!box){box=document.createElement("textarea");box.id="reportTextBox";box.style.cssText="width:100%;min-height:90px;margin-top:14px;font-size:14px;padding:14px;border-radius:14px";$("#reportBtn").after(box);}
+ box.value=link;box.style.display="block";
+ if(navigator.share){try{await navigator.share({title:"Результат Виктории",url:link});$("#saveMsg").textContent="Ссылка отправлена.";return;}catch(e){if(e&&e.name==="AbortError"){$("#saveMsg").textContent="Отправка отменена. Ссылка ниже, скопируй её и вставь Diana в Telegram.";box.focus();box.select();return;}}}
+ try{await navigator.clipboard.writeText(link);$("#saveMsg").textContent="Ссылка скопирована. Вставь её в Telegram и пришли Diana.";}catch(e){$("#saveMsg").textContent="Скопируй ссылку ниже и вставь Diana в Telegram.";}
  box.focus();box.select();
 };
 $("#exportBtn").onclick=()=>download("moi-zapisi-viktorii.json",JSON.stringify(entries,null,2));
