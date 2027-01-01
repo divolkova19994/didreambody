@@ -48,7 +48,7 @@ input,select,textarea{width:100%;background:#101011;color:#fff;border:1px solid 
 </div>
 
 <h2>Заполнить самой</h2>
-<div class="note"><b>Как это работает, по шагам:</b><br>1. Заполни форму и нажми «Сохранить». Запись сразу появится ниже и сохранится в твоём телефоне или браузере.<br>2. Нажми большую кнопку «Отправить отчёт Diana». Скачается обновлённый файл этой страницы со всеми твоими новыми записями внутри.<br>3. Отправь этот файл Diana в Telegram. Diana откроет файл и увидит все твои изменения.</div>
+<div class="note"><b>Как это работает, по шагам:</b><br>1. Заполни форму и нажми «Сохранить». Запись сразу появится ниже и сохранится в твоём телефоне или браузере.<br>2. Нажми большую кнопку «Отправить отчёт Diana». Откроется окно отправки, выбери Telegram и Diana. Если окно не открылось, текст отчёта появится на экране, скопируй его и вставь Diana в Telegram.</div>
 <h3>Новый день</h3><form id="dayForm">
 <label>Дата<input type="date" name="date" required></label><label>Калории, ккал<input type="number" name="kcal"></label>
 <label>Белки, г<input type="number" name="p"></label><label>Жиры, г<input type="number" name="f"></label><label>Углеводы, г<input type="number" name="c"></label>
@@ -225,13 +225,14 @@ $("#dayForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=k
 $("#woForm").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),g=k=>f.get(k)||"";
  entries.push({type:"wo",date:g("date"),text:`${g("program")}, ${g("exercise")}: ${g("sets")}`});
  saveEntries();renderEntries();e.target.reset();};
-$("#reportBtn").onclick=()=>{
- const clone=document.documentElement.cloneNode(true);
- let html="<!DOCTYPE html>\n"+clone.outerHTML;
- const inject="<script>window.__EMBEDDED_ENTRIES__="+JSON.stringify(entries).replace(/</g,"\\u003c")+";<\/script>";
- html=html.replace('<script id="mainScript">',inject+'<script id="mainScript">');
- download("rezultat-viktorii-obnovleno.html",html,"text/html;charset=utf-8");
- $("#saveMsg").textContent="Файл скачался. Теперь отправь его Diana в Telegram.";
+$("#reportBtn").onclick=async()=>{
+ const text=reportText();
+ let box=document.getElementById("reportTextBox");
+ if(!box){box=document.createElement("textarea");box.id="reportTextBox";box.style.cssText="width:100%;min-height:160px;margin-top:14px;font-size:16px;padding:14px;border-radius:14px";$("#reportBtn").after(box);}
+ box.value=text;box.style.display="block";
+ if(navigator.share){try{await navigator.share({title:"Результат Виктории",text:text});$("#saveMsg").textContent="Отчёт отправлен. Если Diana не получила, скопируй текст ниже и вставь в Telegram.";return;}catch(e){if(e&&e.name==="AbortError"){$("#saveMsg").textContent="Отправка отменена. Текст отчёта ниже, скопируй его и вставь Diana в Telegram.";box.focus();box.select();return;}}}
+ try{await navigator.clipboard.writeText(text);$("#saveMsg").textContent="Отчёт скопирован. Вставь его в Telegram и пришли Diana.";}catch(e){$("#saveMsg").textContent="Скопируй текст отчёта ниже и вставь Diana в Telegram.";}
+ box.focus();box.select();
 };
 $("#exportBtn").onclick=()=>download("moi-zapisi-viktorii.json",JSON.stringify(entries,null,2));
 $("#copyBtn").onclick=async()=>{try{await navigator.clipboard.writeText(reportText());$("#saveMsg").textContent="Отчёт скопирован. Вставь его в Telegram и пришли Diana.";}catch(e){download("otchet-viktorii.txt",reportText());}};
